@@ -1,0 +1,52 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Callout from '../../components/Callout.astro';
+import { SITE_NAME, SITE_DOMAIN, CONTACT_EMAIL, EDITOR_NAME } from '../../lib/site';
+import { breadcrumbLd, withSite, type Crumb } from '../../lib/seo';
+
+const path = '/contact/';
+const crumbs: Crumb[] = [{ name: '首頁', path: '/' }, { name: '聯絡我們與資料回報', path }];
+const link = 'text-accent-strong underline underline-offset-2';
+---
+<Base title={withSite('聯絡我們與資料回報')} description={`如何聯絡${SITE_NAME}（${SITE_DOMAIN}）：回報資料錯誤、告知官方公告更新，或提出建議。`} path={path} jsonLd={[breadcrumbLd(crumbs)]}>
+  <Breadcrumb crumbs={crumbs} />
+  <h1 class="text-2xl font-semibold sm:text-3xl">聯絡我們與資料回報</h1>
+  <p class="mt-3 text-lg">{SITE_NAME}由{EDITOR_NAME}維護。發現資料有誤、官方公告已經更新，或是有想看的縣市與主題，都歡迎來信。</p>
+
+  <section aria-labelledby="mail-h" class="mt-8">
+    <h2 id="mail-h" class="mb-2 text-xl font-semibold">聯絡信箱</h2>
+    <p class="text-lg"><a class={link} href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+    <p class="mt-2">我們會盡量在幾個工作天內回覆；資料更正會在核對官方公告後更新頁面與「資料查證日」。</p>
+  </section>
+
+  <section aria-labelledby="report-h" class="mt-10">
+    <h2 id="report-h" class="mb-2 text-xl font-semibold">回報資料錯誤時，請附上這些資訊</h2>
+    <ol class="list-decimal space-y-1 pl-5">
+      <li>有問題的頁面網址（例如 {SITE_DOMAIN} 上的縣市頁）。</li>
+      <li>您認為正確的內容，以及<strong>官方公告的連結或文號</strong>，我們以官方原文為準。</li>
+      <li>如果是您自己的申請經驗，請說明承辦單位與辦理時間，我們會再向官方查證，不會只憑單方說法修改。</li>
+    </ol>
+  </section>
+
+  <section aria-labelledby="scope-h" class="mt-10">
+    <h2 id="scope-h" class="mb-2 text-xl font-semibold">我們能幫與不能幫的事</h2>
+    <Callout title="請先知道">
+      <ul class="list-disc space-y-1 pl-5">
+        <li>本站不是政府機關，無法查詢或代辦個別案件，也無法判斷您家人的實際資格與金額。</li>
+        <li>申請進度、核定結果、被駁回的原因，請直接洽各頁列出的承辦單位。</li>
+        <li>長照相關諮詢可撥 1966 長照專線（資訊以衛生福利部公告為準）。</li>
+        <li>本站不會透過 Email 或電話向您索取身分證字號、銀行帳號或密碼，請小心冒用名義的詐騙訊息。</li>
+      </ul>
+    </Callout>
+  </section>
+
+  <section aria-labelledby="more-h" class="mt-10">
+    <h2 id="more-h" class="mb-2 text-xl font-semibold">相關頁面</h2>
+    <ul class="list-disc space-y-1 pl-5">
+      <li><a class={link} href="/about/">關於我們：為什麼做這個網站、怎麼查證</a></li>
+      <li><a class={link} href="/sources/">資料來源與更新方式</a></li>
+      <li><a class={link} href="/privacy/">隱私權政策</a></li>
+    </ul>
+  </section>
+</Base>

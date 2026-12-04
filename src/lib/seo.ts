@@ -1,4 +1,4 @@
-import { SITE_NAME, SITE_URL } from './site';
+import { SITE_NAME, SITE_URL, CONTACT_EMAIL } from './site';
 import type { Faq } from './schema';
 
 export const absUrl = (p: string) => new URL(p, SITE_URL).toString();
@@ -61,6 +61,7 @@ export function organizationLd() {
     name: SITE_NAME,
     url: SITE_URL,
     logo: { '@type': 'ImageObject', url: logoUrl() },
+    contactPoint: { '@type': 'ContactPoint', contactType: 'customer support', email: CONTACT_EMAIL, availableLanguage: 'zh-Hant-TW' },
   };
 }
 

@@ -3,12 +3,14 @@ import Base from '../layouts/Base.astro';
 import HomeFinder from '../islands/HomeFinder';
 import { TOPICS } from '../lib/topics';
 import { COUNTIES } from '../lib/counties';
-import { all } from '../lib/data';
-import { SITE_NAME } from '../lib/site';
+import { all, lastmodFor } from '../lib/data';
+import { SITE_NAME, SITE_URL } from '../lib/site';
 import { breadcrumbLd, organizationLd, websiteLd } from '../lib/seo';
 import Illust from '../components/Illust.astro';
 
 const availability: Record<string, Record<string, 'verified' | 'todo'>> = {};
+const latestVerified = lastmodFor(`${SITE_URL}/`);
+const verifiedCount = all().filter((e) => e.status === 'verified').length;
 for (const e of all()) (availability[e.topic] ??= {})[e.county] = e.status;
 ---
 <Base
@@ -51,6 +53,11 @@ for (const e of all()) (availability[e.topic] ??= {})[e.county] = e.status;
       <p>長輩的補助散在各縣市政府的網站，同一個項目在不同縣市的年齡、金額、申請地點都不一樣。{SITE_NAME}把重陽敬老金、老人假牙補助、敬老卡這三類常被問到的福利，依 22 個縣市整理成同一種格式，方便子女直接比較，也能把長照與外籍看護的費用算清楚。</p>
       <p>每個縣市頁都附官方來源連結和資料查證日期。我們只採用縣市政府與主管機關公告的內容；官方沒有公布的欄位，頁面上會寫「依公告為準」或「請洽承辦單位」，不會用推測補上。查證流程與全部來源請看<a class="text-accent-strong underline underline-offset-2" href="/sources/">資料來源與更新方式</a>，網站的立場與限制請看<a class="text-accent-strong underline underline-offset-2" href="/about/">關於我們</a>。</p>
     </div>
+  </section>
+
+  <section aria-labelledby="update-h" class="mt-10">
+    <h2 id="update-h" class="mb-2 text-xl font-semibold">資料更新狀況</h2>
+    <p class="max-w-[40em]">目前已查證 {verifiedCount} 個縣市頁，最近一次查證日是 {latestVerified}。資料每年重新對照官方公告，超過一年沒查證的內容不會繼續顯示。發現與官方不符，請<a class="text-accent-strong underline underline-offset-2" href="/contact/">告訴我們</a>。</p>
   </section>
 
   <section aria-labelledby="county-h" class="mt-10">
