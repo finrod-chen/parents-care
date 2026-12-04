@@ -1,0 +1,73 @@
+---
+import GuidePage from '../../../components/GuidePage.astro';
+import Callout from '../../../components/Callout.astro';
+import { national } from '../../../lib/national';
+import { calcLtc, twd } from '../../../lib/ltc';
+
+const d = national().ltc;
+const fee = d.employment_stability_fee;
+const rows = d.care_levels.map((l) => {
+  const r = calcLtc(d, { level: l.level, classId: 3, foreignCaregiver: true, wage: null, otherMonthly: 0, feeExempt: false });
+  return { level: l.level, full: l.monthly_quota_twd, quota: r.quota, copay: r.copay };
+});
+const sources = [d.sources[0]!, d.sources[3]!, d.sources[4]!, d.sources[5]!];
+const faq = [
+  { q: '請了外籍看護，長照額度會被取消嗎？', a: '不會取消，但只給付照顧及專業服務額度的 30%，而且這部分要用在居家照顧服務以外的照顧組合，例如日間照顧或專業服務。', source_url: sources[0]!.url },
+  { q: '就業安定費每個月多少？', a: `一般家庭看護工每人每月 ${twd(fee.home_caregiver_monthly_twd)}；聘僱未滿一個月時，每日 ${twd(fee.home_caregiver_daily_twd)}。以勞動部現行公告為準。`, source_url: sources[1]!.url },
+  { q: '哪些情況就業安定費免繳？', a: '被看護者或雇主是低收入戶、中低收入戶，領有中低收入老人生活津貼，或符合條件領有身心障礙者生活補助者。', source_url: sources[1]!.url },
+  { q: '請了外籍看護，喘息服務和輔具還能用嗎？', a: '辦法第 10 條只調降「照顧及專業服務」額度為 30%，並限制用途。交通接送、輔具與居家無障礙、喘息服務的條件請以辦法與照管中心說明為準，本站沒有另外查證這幾項在外籍看護家庭的適用細節。', source_url: sources[0]!.url },
+];
+---
+<GuidePage
+  slug="foreign-caregiver-and-long-term-care"
+  lead={`聘僱外籍家庭看護之後，長照額度並不會消失，但照顧及專業服務只剩 ${d.foreign_caregiver.quota_ratio_pct}%，而且不能用在居家照顧服務。另一方面，雇主每月要繳就業安定費 ${twd(fee.home_caregiver_monthly_twd)}，符合條件才免繳。這篇把兩邊的規定放在一起，最後附一張自己填的費用比較表。`}
+  sources={sources}
+  faq={faq}
+  related={[
+    { href: '/long-term-care/', label: '長照給付額度與外籍看護費用試算（可輸入月薪與其他費用）' },
+    { href: '/guides/long-term-care-quota/', label: '長照額度怎麼用' },
+    { href: '/guides/elderly-allowance-self-check/', label: '中低收入老人生活津貼自我檢查' },
+  ]}
+>
+  <h2>規定一：長照額度只剩 30%</h2>
+  <p>{d.foreign_caregiver.rule}（辦法第 10 條）</p>
+  <p>換句話說，不是「請了外籍看護就不能用長照」，而是額度縮水，而且被限制在日間照顧、家庭托顧、專業服務等「居家照顧服務以外」的組合。下表以一般戶（第三類，自付 16%）為例：</p>
+  <table>
+    <thead><tr><th>等級</th><th>原本額度</th><th>聘僱外籍看護後額度（30%）</th><th>用滿時自付</th></tr></thead>
+    <tbody>
+      {rows.map((r) => <tr><td>第 {r.level} 級</td><td>{twd(r.full)}</td><td>{twd(r.quota)}</td><td>{twd(r.copay)}</td></tr>)}
+    </tbody>
+  </table>
+  <p>額度取整數，部分負擔小數點後無條件捨去。這是額度全部用完時的最大金額，實際視服務項目價格而定。</p>
+
+  <h2>規定二：就業安定費</h2>
+  <p>雇主聘僱外籍家庭看護，依勞動部現行公告，每人每月繳 {twd(fee.home_caregiver_monthly_twd)}（聘僱未滿一個月時每日 {twd(fee.home_caregiver_daily_twd)}）。下列情況免繳：</p>
+  <ul>
+    {fee.exempt_rules.map((r) => <li>{r}。</li>)}
+  </ul>
+  <p>也就是說，家裡如果已經因為爸媽領中低收入老人生活津貼而免繳，就不用另外負擔這筆費用。資格怎麼查，請看<a href="/guides/elderly-allowance-self-check/">津貼自我檢查</a>。</p>
+
+  <h2>外籍看護的其他成本，本站不替你估</h2>
+  <p>官方規定的只有上面兩項。薪資、仲介費、保險、伙食與住宿、機票與體檢等，會依契約和個別情況不同，本站沒有可引用的統一數字，所以不預設、不推估。請以實際契約與報價填入下面的比較表。</p>
+
+  <h2>費用比較自填表</h2>
+  <p>建議把「請外籍看護」和「只用長照服務」分開算，每月金額都換算成同樣的單位。空白欄位自己填，數字以實際報價為準：</p>
+  <table>
+    <thead><tr><th>項目</th><th>請外籍看護（每月）</th><th>只用長照服務（每月）</th></tr></thead>
+    <tbody>
+      <tr><td>看護月薪</td><td>＿＿＿＿＿</td><td>不適用</td></tr>
+      <tr><td>就業安定費</td><td>{twd(fee.home_caregiver_monthly_twd)}，或免繳 0 元</td><td>不適用</td></tr>
+      <tr><td>仲介費、保險、伙食、其他（攤到每月）</td><td>＿＿＿＿＿</td><td>不適用</td></tr>
+      <tr><td>長照部分負擔</td><td>額度 30% 的自付（見上表）</td><td>依等級額度的自付，見<a href="/guides/long-term-care-quota/">額度指南</a></td></tr>
+      <tr><td>超出額度的自費服務</td><td>＿＿＿＿＿</td><td>＿＿＿＿＿</td></tr>
+      <tr><td>合計</td><td>＿＿＿＿＿</td><td>＿＿＿＿＿</td></tr>
+    </tbody>
+  </table>
+  <Callout title="比較時別忘了">
+    <ul>
+      <li>兩種方式的照顧時數與內容不同：外籍看護是同住、長時間的陪伴；長照服務依額度與服務項目分時段提供。</li>
+      <li>家人的照顧時間、居住空間與溝通成本，也是費用的一部分，只是不會出現在報價單上。</li>
+      <li>想用輸入月薪的互動版本，可以直接用<a href="/long-term-care/">長照與外籍看護費用試算</a>。</li>
+    </ul>
+  </Callout>
+</GuidePage>

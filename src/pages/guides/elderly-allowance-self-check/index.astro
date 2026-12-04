@@ -1,0 +1,73 @@
+---
+import GuidePage from '../../../components/GuidePage.astro';
+import Callout from '../../../components/Callout.astro';
+import { national } from '../../../lib/national';
+import { twd } from '../../../lib/ltc';
+
+const d = national().allowance;
+const capConsumption = d.income.consumption_per_capita_monthly_twd * d.income.consumption_multiple;
+const areas = d.min_living_cost.map((m) => {
+  const cap25 = m.twd * d.income.max_multiple_of_min_living;
+  return { area: m.area, min: m.twd, tier1: m.tier1_cut_twd ?? m.twd * d.income.tier1_below_multiple, cap: Math.min(cap25, capConsumption), taipei: !!m.tier1_cut_twd };
+});
+const n = (x: number) => x.toLocaleString('en-US');
+const sources = d.sources.slice(0, 4);
+const faq = d.faq.slice(0, 4);
+---
+<GuidePage
+  slug="elderly-allowance-self-check"
+  lead={`中低收入老人生活津貼是每月給付的現金津貼，現行分兩級：${twd(d.amounts.tier1_twd)}與${twd(d.amounts.tier2_twd)}。是否符合，要看年齡、居住、家庭收入、存款、不動產與是否已領其他津貼。以下用五個步驟自己先檢查一遍，最後仍以戶籍地公所審查為準。`}
+  sources={sources}
+  faq={faq}
+  related={[
+    { href: '/low-income-elderly-allowance/', label: '中低收入老人生活津貼資格檢核工具（輸入數字自動檢查）' },
+    { href: '/guides/long-term-care-quota/', label: '長照額度：身分別與自付比率' },
+    { href: '/guides/foreign-caregiver-and-long-term-care/', label: '外籍看護與就業安定費免繳條件' },
+  ]}
+>
+  <h2>步驟一：年齡與居住</h2>
+  <ul>
+    <li>年滿 {d.age_min} 歲。</li>
+    <li>實際居住在戶籍所在地的縣市，且最近一年居住國內超過 183 天。</li>
+    <li>沒有接受政府公費收容安置，也沒有入獄或羈押。</li>
+  </ul>
+
+  <h2>步驟二：家庭每人每月平均收入</h2>
+  <p>把家庭應計算人口的每月總收入除以人數，要同時不超過兩個上限：當年最低生活費的 {d.income.max_multiple_of_min_living} 倍，以及臺灣地區平均每人每月消費支出的 {d.income.consumption_multiple} 倍（{d.income.consumption_year}數字為 {twd(d.income.consumption_per_capita_monthly_twd)}，乘以 {d.income.consumption_multiple} 為 {twd(capConsumption)}）。實際上取兩者較低的那個：</p>
+  <table>
+    <thead><tr><th>地區</th><th>115 年最低生活費</th><th>領第一級（8,329 元）的收入界線</th><th>可申請的收入上限</th></tr></thead>
+    <tbody>
+      {areas.map((a) => <tr><td>{a.area}</td><td>{twd(a.min)}</td><td>未達 {twd(a.tier1)}{a.taipei ? '（含，市府公告值）' : ''}</td><td>{twd(a.cap)}</td></tr>)}
+    </tbody>
+  </table>
+  <p>表中為「每人每月平均」。家庭應計算人口與各項收入怎麼算，依社會救助法規定，由公所認定，不是單看爸媽自己的收入。</p>
+  <Callout title="臺北市的特別說明">
+    <ul>
+      <li>臺北市社會局公告的第一級界線是 {twd(areas.find((a) => a.taipei)!.tier1)}（含），與最低生活費乘以 1.5 倍算出來的數字不同，官方沒有解釋差異，本站採市府公告值。</li>
+    </ul>
+  </Callout>
+
+  <h2>步驟三：存款、投資與有價證券</h2>
+  <p>全家合計單身 {twd(d.assets.deposits_single_twd)}以內，每多一個應計算人口，上限加 {twd(d.assets.deposits_per_extra_person_twd)}。例如三口之家的上限是 {twd(d.assets.deposits_single_twd + d.assets.deposits_per_extra_person_twd * 2)}。</p>
+
+  <h2>步驟四：土地與房屋</h2>
+  <p>土地與房屋的價值不得超過「合理價值」。這個標準由各縣市公告（辦法第 4 條），每個縣市不同，本站沒有逐縣市整理，也不替你判斷，請向戶籍地公所詢問。</p>
+  <p>另外，列冊的低收入戶、中低收入戶，不用另外審查收入與財產，直接適用第一級。</p>
+
+  <h2>步驟五：有沒有已經領其他津貼</h2>
+  <p>同時符合中低收入老人生活津貼、老年農民福利津貼、國民年金老年基本保證年金、國民年金身心障礙基本保證年金、身心障礙者生活補助費資格者，只能擇一領取。如果爸媽已經領其中一種，想換領哪一種，要依金額與條件比較，申請前先向公所確認。</p>
+
+  <h2>金額與申請</h2>
+  <ul>
+    <li>現行每月 {twd(d.amounts.tier1_twd)}（每人每月平均收入未達最低生活費 1.5 倍）或 {twd(d.amounts.tier2_twd)}（1.5 倍以上、未超過 2.5 倍）。</li>
+    <li>{d.amounts.bonus_period.replace('至', '到')} 每月另加發 {twd(d.amounts.bonus_twd)}。</li>
+    <li>衛福部規劃調增為 {twd(d.amounts.planned_tier2_twd)}到 {twd(d.amounts.planned_tier1_twd)}，原預定 2026 年 7 月配合修法實施；本站查證時（{d.verified_at}）尚未找到修法完成並生效的公告，所以不把調增後的金額當成已實施，申請前請向公所確認最新金額。</li>
+    <li>向戶籍所在地的鄉（鎮、市、區）公所提出申請書並附證明文件；公所在文件備齊後一個月內完成調查及初審，津貼從備齊文件的當月起算。</li>
+  </ul>
+
+  <h2>領了津貼，對長照和外籍看護有什麼影響</h2>
+  <ul>
+    <li>長照身分別：符合領取中低收入老人生活津貼資格者，部分負擔屬第一類（0%）或第二類（5%），比一般戶的 16% 低很多，見<a href="/guides/long-term-care-quota/">長照額度指南</a>。</li>
+    <li>外籍家庭看護的就業安定費：被看護者或雇主領有中低收入老人生活津貼者免繳，見<a href="/guides/foreign-caregiver-and-long-term-care/">外籍看護與長照</a>。</li>
+  </ul>
+</GuidePage>

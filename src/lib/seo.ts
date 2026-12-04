@@ -93,3 +93,20 @@ export function articleLd(o: { headline: string; description: string; path: stri
     publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE_NAME, url: SITE_URL, logo: { '@type': 'ImageObject', url: logoUrl() } },
   };
 }
+
+/** 指南文章（Article）：發布者與 organizationLd 同一個 @id；日期取自文章自己標示的查證／修訂日 */
+export function guideArticleLd(o: { title: string; path: string; description: string; published: string; modified: string }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: o.title,
+    description: o.description,
+    url: absUrl(o.path),
+    mainEntityOfPage: absUrl(o.path),
+    datePublished: o.published,
+    dateModified: o.modified,
+    inLanguage: 'zh-TW',
+    author: { '@type': 'Organization', '@id': ORG_ID, name: SITE_NAME },
+    publisher: { '@type': 'Organization', '@id': ORG_ID, name: SITE_NAME },
+  };
+}

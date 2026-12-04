@@ -1,0 +1,73 @@
+---
+import GuidePage from '../../../components/GuidePage.astro';
+import Callout from '../../../components/Callout.astro';
+import { national } from '../../../lib/national';
+import { calcLtc, twd } from '../../../lib/ltc';
+
+const d = national().ltc;
+const rows = d.care_levels.map((l) => {
+  const copay = (classId: number) => calcLtc(d, { level: l.level, classId, foreignCaregiver: false, wage: null, otherMonthly: 0, feeExempt: false }).copay;
+  return { level: l.level, quota: l.monthly_quota_twd, c1: copay(1), c2: copay(2), c3: copay(3) };
+});
+const lv4 = rows.find((r) => r.level === 4)!;
+const sources = d.sources.slice(0, 3);
+const faq = [
+  { q: '長照額度每個月用不完，會被收回嗎？', a: '不會馬上。額度以六個月為一期，扣除照顧計畫核定的額度後有剩餘者，可保留在核定當月起算六個月內使用，期滿仍有剩餘才歸零。', source_url: sources[0]!.url },
+  { q: '超過每月額度的服務費用誰付？', a: '超過核定額度的部分，由長照給付對象及家庭照顧者自行負擔；特約單位的自費項目與金額，要報地方主管機關核定。', source_url: sources[0]!.url },
+  { q: '輔具和居家無障礙改善可以用多少次？', a: '這一項的額度每三年給付一次，不是每月給付；也不能與照顧及專業服務額度互相流用。', source_url: sources[0]!.url },
+  { q: '交通接送可以用來去逛街或探親嗎？', a: '不行。辦法第 8 條規定交通接送服務以用於就醫、復健或透析治療為限。', source_url: sources[0]!.url },
+];
+---
+<GuidePage
+  slug="long-term-care-quota"
+  lead={`核定長照需要等級之後，家人最常問的是「每個月到底有多少額度、我要付多少」。照顧及專業服務額度從第 2 級的 ${twd(rows[0]!.quota)} 到第 8 級的 ${twd(rows[rows.length - 1]!.quota)}，一般戶自付 16%。以下把額度、自付比率、超額與保留規則整理在一起。`}
+  sources={sources}
+  faq={faq}
+  related={[
+    { href: '/long-term-care/', label: '長照給付額度與外籍看護費用試算' },
+    { href: '/guides/long-term-care-application/', label: '長照申請流程與等級核定' },
+  ]}
+>
+  <h2>各等級的每月額度與自付金額</h2>
+  <p>下表的「照顧及專業服務」是每月給付額度；自付金額假設額度全部用完時，依三種身分別的比率計算，小數點後無條件捨去（辦法附表五備註）。實際可換到多少服務，要看各服務項目的支付價格。</p>
+  <table>
+    <thead><tr><th>等級</th><th>每月額度</th><th>第一類（0%）</th><th>第二類（5%）</th><th>第三類（16%）</th></tr></thead>
+    <tbody>
+      {rows.map((r) => <tr><td>第 {r.level} 級</td><td>{twd(r.quota)}</td><td>{twd(r.c1)}</td><td>{twd(r.c2)}</td><td>{twd(r.c3)}</td></tr>)}
+    </tbody>
+  </table>
+  <p>例如第 4 級、一般戶（第三類）：每月額度 {twd(lv4.quota)}，用滿時自付 {twd(lv4.c3)}，其餘由政府支付。</p>
+
+  <h2>三種身分別怎麼判斷</h2>
+  <ul>
+    {d.copay_classes.map((c) => <li><strong>{c.name}（自付 {c.pct}%）</strong>：{c.description}。</li>)}
+  </ul>
+  <p>身分別有異動時（例如爸媽新領到中低收入老人生活津貼），照管中心或社區整合型服務中心要變更照顧計畫，並於變更當日生效（辦法第 14 條）。資格怎麼判斷，可看<a href="/guides/elderly-allowance-self-check/">中低收入老人生活津貼自我檢查</a>。</p>
+
+  <h2>額度是哪四個「口袋」</h2>
+  <p>長照給付分成不同項目，額度各自計算、不能互相流用（辦法第 7、12 條）：</p>
+  <ul>
+    <li><strong>照顧及專業服務</strong>（居家照顧、日間照顧、家庭托顧、專業服務）：按月給付，未滿一個月按比率計算。</li>
+    <li><strong>交通接送服務</strong>：按月給付，只能用於就醫、復健或透析治療。</li>
+    <li><strong>輔具及居家無障礙環境改善服務</strong>：每三年給付一次。</li>
+    <li><strong>喘息服務</strong>：每年給付一次，使用期間內不得再用其他法令申請相同性質的補助。</li>
+  </ul>
+  <p>另外，沒有家庭照顧者或其他可協助照顧的人，以及已使用身心障礙者臨時及短期照顧服務的人，不給付喘息額度（辦法第 11 條）。</p>
+
+  <h2>額度用不完會怎樣</h2>
+  <p>照顧及專業服務與交通接送額度，以六個月為一期：扣除照顧計畫核定的額度後有剩餘，可以保留到「核定當月起算六個月內」使用，期滿還有剩餘就歸零（辦法第 12 條）。所以不需要每個月都花光，但也不要放著不用，到期就沒有了。</p>
+  <p>複評時另有規定：結果與原核定相同或較高，複評前的剩餘額度可保留到複評照顧計畫核定當月月底；結果較低時，保留到複評結果核定前一日（辦法第 13 條）。</p>
+
+  <h2>超過額度的費用，以及不算額度的項目</h2>
+  <Callout title="這些要自己負擔（辦法第 15 條）">
+    <ul>
+      <li>超過核定額度的部分。</li>
+      <li>輔具或居家無障礙改善項目，超過價格上限的部分。</li>
+      <li>非長照給付對象的服務，依規定比率負擔。</li>
+      <li>不在辦法附表所列的照顧組合。</li>
+    </ul>
+  </Callout>
+  <p>自費項目與金額，特約單位要報請服務所在地的地方主管機關核定。簽約前請對方說明哪些是額度內的給付、哪些是額度外的自費。照顧管理服務及政策鼓勵服務免部分負擔，也不扣額度（辦法第 14 條）。</p>
+
+  <p>家裡請了外籍看護的話，額度會調整，請看<a href="/guides/foreign-caregiver-and-long-term-care/">外籍看護與長照</a>。</p>
+</GuidePage>
