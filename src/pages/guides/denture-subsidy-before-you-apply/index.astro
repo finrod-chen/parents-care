@@ -1,0 +1,67 @@
+---
+import GuidePage from '../../../components/GuidePage.astro';
+import Callout from '../../../components/Callout.astro';
+import { byTopic, hasLocalContent, isVerified } from '../../../lib/data';
+import { countyName } from '../../../lib/counties';
+
+const entries = byTopic('denture-subsidy').filter(isVerified);
+type E = (typeof entries)[number];
+const text = (e: E) => e.items.map((i) => `${i.how_to_apply ?? ''}${i.restrictions ?? ''}`).join('');
+const link = (e: E) => (hasLocalContent(e) ? `/denture-subsidy/${e.county}/` : null);
+const names = (list: E[]) => list.map((e) => ({ name: countyName(e.county), href: link(e) }));
+const preApprove = entries.filter((e) => /核准後|核定後|核准前不得|事前核准|審查.*後|審核.*後|送審/.test(text(e)));
+const fiveYear = entries.filter((e) => /(?<!\d)5\s*年|五年|三年/.test(text(e)));
+const lifetime = entries.filter((e) => /終身/.test(text(e)));
+const budget = entries.filter((e) => /用罄|額滿|名額/.test(text(e)));
+const sources = [{ label: '各縣市老人假牙補助計畫與公告（出處逐縣市列於各縣市頁）', url: '/denture-subsidy/' }];
+const faq = [
+  { q: '假牙已經先做好了，還能申請補助嗎？', a: '大多數縣市要求事前核准，已完成製作通常不受理。臺北市有例外：未照程序者須於裝置完成後 180 日內申請，且最高只補助額度的 80%；新北市則明載已完成製作不受理補申請。' },
+  { q: '同一顆牙可以重複申請嗎？', a: '多數縣市有年限規定，常見是同一部位 5 年內不得重複（維修通常不在此限）；也有縣市規定終身一次。實際以各縣市計畫為準。' },
+  { q: '經費用完了怎麼辦？', a: '許多縣市明載經費用罄或額滿即停止受理，所以要早點申請；明年度通常會重新公告計畫與名額。' },
+];
+---
+<GuidePage
+  slug="denture-subsidy-before-you-apply"
+  lead={`老人假牙補助最容易踩雷的是「先做了才來申請」。整理 ${entries.length} 個縣市的現行計畫，常見共同規定有三個：要先核准才能做、同一部位有年限、經費用完就停。申請前先看這篇，可以少走冤枉路。`}
+  sources={sources}
+  faq={faq}
+  related={[
+    { href: '/denture-subsidy/', label: '老人假牙補助各縣市比較' },
+    { href: '/guides/elderly-allowance-self-check/', label: '中低收入老人生活津貼自我檢查（福利身分）' },
+  ]}
+>
+  <Callout title="最重要的一句話">
+    <ul>
+      <li>不要先去牙醫診所把假牙做好，再問能不能補助。先向縣市確認方案，再到指定或合約院所評估、送審。</li>
+    </ul>
+  </Callout>
+
+  <h2>共同規定一：要先核准，才能製作</h2>
+  <p>在 {entries.length} 個縣市中，至少有 {preApprove.length} 個縣市的方案提到「評估、送審、核准後才製作」之類的程序：</p>
+  <p>{names(preApprove).map((n, i) => <>{i > 0 && '、'}{n.href ? <a href={n.href}>{n.name}</a> : n.name}</>)}</p>
+  <p>流程通常是：先確認資格，再到合約（特約）牙科院所檢查，由院所擬診治計畫送審，核准後才開始製作。有的縣市另外要先向公所或衛生局辦理資格證明。</p>
+
+  <h2>共同規定二：同一部位有年限，也有終身一次</h2>
+  <p>至少有 {fiveYear.length} 個縣市的規定出現「5 年」或其他年限，常見的寫法是同一顎或同一牙位在年限內不能重複申請，維修費通常另計：</p>
+  <p>{names(fiveYear).map((n, i) => <>{i > 0 && '、'}{n.href ? <a href={n.href}>{n.name}</a> : n.name}</>)}</p>
+  <p>另有至少 {lifetime.length} 個縣市的方案寫明「終身一次」：{names(lifetime).map((n, i) => <>{i > 0 && '、'}{n.href ? <a href={n.href}>{n.name}</a> : n.name}</>)}。如果爸媽以前在別的縣市領過補助，要先問清楚是否影響資格。</p>
+
+  <h2>共同規定三：名額與經費有限</h2>
+  <p>至少有 {budget.length} 個縣市的公告提到經費用罄、額滿或名額限制：</p>
+  <p>{names(budget).map((n, i) => <>{i > 0 && '、'}{n.href ? <a href={n.href}>{n.name}</a> : n.name}</>)}</p>
+  <p>所以「年初就先問」比「年底再申請」安全得多。每個縣市的受理日期不同，有的 1 月就開始，有的在 3 月、4 月或 6 月才開放，也有明確的年底截止日。</p>
+
+  <h2>一般戶與弱勢身分：常是不同計畫</h2>
+  <p>不少縣市把「中低收入老人」和「一般長者」分成兩套方案，資格、額度與窗口不同，不能混用。弱勢身分的方案常要先向戶籍地公所取得資格證明；一般長者方案的窗口因縣市而異，有的直接到合約院所，有的先向衛生局或公所申請。爸媽是否符合福利身分，可以先看<a href="/guides/elderly-allowance-self-check/">津貼自我檢查</a>。</p>
+
+  <h2>申請前的檢查清單</h2>
+  <ol>
+    <li>爸媽的戶籍縣市是哪裡？到<a href="/denture-subsidy/">各縣市比較頁</a>找到該縣市的現行方案。</li>
+    <li>屬於一般戶還是福利身分？對應哪一個方案？</li>
+    <li>方案現在還有名額、還在受理期嗎？</li>
+    <li>要先向公所、衛生局還是院所？有沒有指定或合約院所名單？</li>
+    <li>哪些項目補助、哪些不補（例如掛號費、證書費、超出上限的差額）？</li>
+    <li>要帶哪些文件？常見有身分證、健保卡、印章、福利身分證明。</li>
+  </ol>
+  <p>每個縣市的申請窗口與電話，請看該縣市頁附的官方來源。</p>
+</GuidePage>

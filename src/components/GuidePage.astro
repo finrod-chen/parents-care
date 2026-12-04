@@ -6,6 +6,7 @@ import Faq from './Faq.astro';
 import { GUIDES, guideOf } from '../lib/guides';
 import { guideArticleLd, breadcrumbLd, faqLd, withSite, type Crumb } from '../lib/seo';
 import { EDITOR_NAME } from '../lib/site';
+import Illust from './Illust.astro';
 import type { Faq as FaqItem } from '../lib/schema';
 
 interface Props {
@@ -27,9 +28,14 @@ if (faq.length) ld.push(faqLd(faq));
 <Base title={withSite(g.title)} description={g.description} path={path} jsonLd={ld}>
   <Breadcrumb crumbs={crumbs} />
   <article class="max-w-[40em]">
-    <h1 class="text-2xl font-semibold sm:text-3xl">{g.title}</h1>
-    <p class="mt-2 text-sm text-text-secondary">{EDITOR_NAME}｜首次發布 {g.published}｜最後查證 {g.modified}</p>
-    <p class="mt-4 text-lg">{lead}</p>
+    <div class="flex flex-col-reverse items-center gap-4 rounded-3xl bg-hero p-5 sm:flex-row sm:justify-between">
+      <div>
+        <h1 class="text-2xl font-semibold sm:text-3xl">{g.title}</h1>
+        <p class="mt-2 text-sm text-text-secondary">{EDITOR_NAME}｜首次發布 {g.published}｜最後查證 {g.modified}</p>
+      </div>
+      <Illust id={g.illust} width={150} priority />
+    </div>
+    <p class="mt-5 text-lg">{lead}</p>
     <div class="guide-body mt-6 space-y-4 [&_h2]:mt-10 [&_h2]:mb-1 [&_h2]:text-xl [&_h2]:font-semibold [&_h3]:mt-6 [&_h3]:font-semibold [&_ol]:list-decimal [&_ol]:space-y-1 [&_ol]:pl-5 [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5 [&_a]:text-accent-strong [&_a]:underline [&_a]:underline-offset-2 [&_table]:w-full [&_table]:text-left [&_th]:border-b [&_th]:border-line [&_th]:py-2 [&_th]:pr-3 [&_td]:border-b [&_td]:border-line-subtle [&_td]:py-2 [&_td]:pr-3">
       <slot />
     </div>
