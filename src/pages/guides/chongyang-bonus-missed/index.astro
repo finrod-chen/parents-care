@@ -1,0 +1,78 @@
+---
+import GuidePage from '../../../components/GuidePage.astro';
+import Callout from '../../../components/Callout.astro';
+import DeadlineBadge from '../../../components/DeadlineBadge.astro';
+import { byTopic, hasLocalContent, isVerified } from '../../../lib/data';
+import { countyName } from '../../../lib/counties';
+
+const entries = byTopic('chongyang-bonus').filter(isVerified);
+const link = (e: (typeof entries)[number]) => (hasLocalContent(e) ? `/chongyang-bonus/${e.county}/` : null);
+const lastDate = (e: (typeof entries)[number]) => e.items.map((i) => i.deadline_date ?? '').sort().pop() || null;
+const dated = entries.map((e) => ({ e, date: lastDate(e) })).filter((x): x is { e: (typeof entries)[number]; date: string } => !!x.date).sort((a, b) => b.date.localeCompare(a.date));
+// 官方公告原文中明載「逾期視同放棄／不補發／不再受理」的縣市
+const LAPSE = /視為放棄|視同放棄|不予補發|不得申請補發|不再補發|不再受理|逾期不得領取|逾期不能再領|不予發放/;
+const lapse = entries.filter((e) => e.items.some((i) => i.deadline && LAPSE.test(i.deadline)));
+const lapseText = (e: (typeof entries)[number]) => e.items.find((i) => i.deadline && LAPSE.test(i.deadline))!.deadline!;
+const latest = entries.map((e) => e.verified_at).sort().pop()!;
+const sources = [{ label: '各縣市重陽敬老禮金發放公告（出處逐縣市列於各縣市頁）', url: '/chongyang-bonus/' }];
+const faq = [
+  { q: '重陽禮金過了期限還能補領嗎？', a: '要看縣市。有的縣市公告了補領期限（例如到 12 月底），有的明載逾期視同放棄、不再補發；沒有公告期限的，請直接洽戶籍地公所或縣市政府社會處。' },
+  { q: '帳戶資料填錯或被退匯怎麼辦？', a: '多數縣市退匯後另有補發或更新帳戶的期限，例如苗栗縣的退匯帳戶更新期限、臺南市的退匯補發期間，逾期仍可能視同放棄。請盡快向戶籍地公所確認。' },
+  { q: '長輩人在國外，還領得到嗎？', a: '要看縣市規定。屏東縣的發放辦法明定，出國未歸且逾公告日期未領取者不予發放；其他縣市請洽公所。' },
+];
+---
+<GuidePage
+  slug="chongyang-bonus-missed"
+  lead={`重陽敬老禮金各縣市規則不一：有的縣市還在補領，有的已經明載逾期視同放棄。本站最近一次查證是 ${latest}，下面把各縣市「已查到的最後領取或補領日」和「逾期規定」整理成表，先找到爸媽的戶籍縣市，再看怎麼處理。`}
+  sources={sources}
+  faq={faq}
+  related={[
+    { href: '/chongyang-bonus/', label: '重陽敬老金各縣市比較與試算' },
+    { href: '/guides/senior-card-compare/', label: '敬老卡怎麼比：22 縣市差別' },
+  ]}
+>
+  <Callout title="先看這三件事">
+    <ul>
+      <li>重陽禮金是各縣市自己辦理，沒有全國統一的補領期限。</li>
+      <li>最後一天以公告為準；下表的「已截止」狀態會依今天日期自動更新。</li>
+      <li>公告沒有寫明確日期的縣市，不要自行假設還能領，請先打電話問公所。</li>
+    </ul>
+  </Callout>
+
+  <h2>各縣市已查到的最後領取或補領日</h2>
+  <p>只列出官方公告寫得出明確日期的縣市（{dated.length} 個）。日期是該縣市各項目中最晚的一個，可能是領取、補領或退匯帳戶更新的期限，不同年齡或身分也可能不同，點進縣市頁看細節。</p>
+  <table>
+    <thead><tr><th>縣市</th><th>最後日期</th><th>狀態</th></tr></thead>
+    <tbody>
+      {dated.map(({ e, date }) => (
+        <tr>
+          <td>{link(e) ? <a href={link(e)!}>{countyName(e.county)}</a> : countyName(e.county)}</td>
+          <td>{date}</td>
+          <td><DeadlineBadge date={date} /></td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <p>表中沒有出現的縣市，代表本站查到的官方公告沒有寫明確的最後日期，不是代表可以一直領。</p>
+
+  <h2>明載「逾期視同放棄或不補發」的縣市</h2>
+  <p>下列縣市的公告原文有類似「視同放棄」「不予補發」「逾期不得領取」的字樣，錯過就比較難挽回：</p>
+  <ul>
+    {lapse.map((e) => <li><strong>{link(e) ? <a href={link(e)!}>{countyName(e.county)}</a> : countyName(e.county)}</strong>：{lapseText(e)}</li>)}
+  </ul>
+
+  <h2>沒領到時，依序這樣處理</h2>
+  <ol>
+    <li><strong>先確認縣市與年齡級距。</strong>各縣市的金額與資格不同，例如有些縣市 65 歲以上都有，有些只發給 90 歲以上。可以先用<a href="/chongyang-bonus/">重陽敬老金試算</a>確認爸媽本來該領多少。</li>
+    <li><strong>確認是沒申請，還是被退匯。</strong>申請制的縣市（需要先登記匯款帳戶）和自動發放的縣市處理方式不同；退匯多半要更新帳戶才能補發。</li>
+    <li><strong>打電話給戶籍地公所（或縣市社會處）。</strong>請對方確認：今年還能不能補領、補領的截止日、要帶哪些文件。有些縣市的補領是到縣府社會處，不是公所。</li>
+    <li><strong>留意不同身分可能不同日期。</strong>例如彰化縣的福利身分戶差額補領期限，比一般戶的發放期限晚。</li>
+  </ol>
+
+  <h2>明年怎麼避免再漏掉</h2>
+  <ul>
+    <li>申請制的縣市（需要登記匯款帳戶），請在夏天就先確認帳戶資料。</li>
+    <li>如果已登記過、戶籍與帳戶沒有變動，有些縣市會自動入帳，例如桃園市公告「已申請且戶籍與匯款帳戶未變更者自動入帳」。</li>
+    <li>爸媽搬家、換銀行或帳戶被結清時，記得通知公所。</li>
+  </ul>
+</GuidePage>
