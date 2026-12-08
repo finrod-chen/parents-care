@@ -8,6 +8,22 @@ export type Guide = { slug: string; title: string; description: string; publishe
 
 export const GUIDES: Guide[] = [
   {
+    slug: 'senior-card-first-ride',
+    title: '敬老卡第一次搭車怎麼用？點數、半價與轉乘',
+    description: '陪爸媽第一次用敬老卡搭車，先確認指定路線、社福點數和儲值金。用雲林、桃園、澎湖、宜蘭的制度說明搭車前怎麼查。',
+    published: '2026-12-08',
+    modified: '2026-12-08',
+    illust: 'give-seat',
+  },
+  {
+    slug: 'senior-benefits-start-here',
+    title: '65 歲老人福利怎麼查？分清敬老金、生活津貼、敬老卡與假牙補助',
+    description: '爸媽滿 65 歲後，怎麼查各縣市福利？分清一次性的重陽敬老金、按月給付的生活津貼，以及搭車與裝假牙的補助。',
+    published: '2026-12-08',
+    modified: '2026-12-08',
+    illust: 'grandparents-smile',
+  },
+  {
     slug: 'long-term-care-application',
     title: '爸媽需要長照：申請流程與等級核定怎麼走',
     description: '誰能申請長照 2.0、向哪裡申請、評估後怎麼核定等級與額度，以及核定之後的照顧計畫與複評。依《長期照顧服務申請及給付辦法》整理。',

@@ -1,0 +1,45 @@
+---
+import GuidePage from '../../../components/GuidePage.astro';
+import { national } from '../../../lib/national';
+
+const related = [
+  { label: '中低收入老人生活津貼資格檢核', href: '/low-income-elderly-allowance/' },
+  { label: '金門老人福利', href: '/county/kinmen/' },
+  { label: '基隆老人福利', href: '/county/keelung/' },
+  { label: '嘉義市老人福利', href: '/county/chiayi-city/' },
+];
+---
+<GuidePage
+  slug="senior-benefits-start-here"
+  lead="爸媽滿 65 歲，先分清楚要查的是節日禮金、每月生活津貼、交通優惠，還是假牙補助。記下爸媽的戶籍縣市，再依需求找到對應方案。"
+  sources={national().allowance.sources.slice(0, 2)}
+  related={related}
+>
+  <h2>先按需求找對方案</h2>
+  <dl class="space-y-4">
+    <div>
+      <dt class="font-semibold">想查重陽節前後的一次性禮金</dt>
+      <dd>查<a href="/chongyang-bonus/">重陽敬老金</a>。對照當年度公告的年齡級距、設籍條件、發放方式，以及錯過發放日後能否補領。</dd>
+    </div>
+    <div>
+      <dt class="font-semibold">想知道每個月有沒有生活津貼</dt>
+      <dd>查<a href="/low-income-elderly-allowance/">中低收入老人生活津貼</a>。除年齡與居住條件，還要檢核家庭收入、財產，以及是否領有不能同領的給付。這項檢核也與地方禮金分開。</dd>
+    </div>
+    <div>
+      <dt class="font-semibold">想減輕搭車費用</dt>
+      <dd>查<a href="/senior-card/">敬老卡</a>。先依戶籍縣市確認申辦窗口，再看常搭的路線是免費、半價，還是從社福點數扣抵。</dd>
+    </div>
+    <div>
+      <dt class="font-semibold">近期要裝假牙</dt>
+      <dd>先查<a href="/denture-subsidy/">老人假牙補助</a>。看縣市有無符合身分的方案、牙科診所是否符合方案規定，以及需不需要先核准再開始製作。</dd>
+    </div>
+  </dl>
+
+  <h2>致電公所前，把問題寫清楚</h2>
+  <ol>
+    <li>提供爸媽的出生年月和戶籍所在地。近期遷戶籍時，先問是否另有設籍期間的門檻。</li>
+    <li>詢問具體方案，例如「今年重陽禮金還可補領嗎」或「要申請中低收入老人生活津貼，應備哪些收入與財產資料」。</li>
+    <li>確認受理窗口、期限和是否可由家人代辦，再依該方案準備文件。</li>
+  </ol>
+  <p>各地方案的資格與金額可從下方縣市總覽查起，並循各項方案頁的連結核對地方公告。</p>
+</GuidePage>

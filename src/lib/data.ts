@@ -5,6 +5,7 @@ import { TOPIC_SLUGS, type TopicSlug } from './topics';
 import { CountyDataSchema, freshnessError, type CountyData } from './schema';
 import { SITE_URL } from './site';
 import { national } from './national';
+import { GUIDES } from './guides';
 
 export type Entry = CountyData & { topic: TopicSlug };
 
@@ -122,5 +123,6 @@ export function lastmodFor(url: string): string | undefined {
   if (path === '/' || path === '/sources/') return maxDate(all().map(verifiedAt));
   if (path === '/long-term-care/') return national().ltc.verified_at;
   if (path === '/low-income-elderly-allowance/') return national().allowance.verified_at;
-  return undefined;
+  if (path === '/guides/') return maxDate(GUIDES.map((guide) => guide.modified));
+  return GUIDES.find((guide) => path === `/guides/${guide.slug}/`)?.modified;
 }

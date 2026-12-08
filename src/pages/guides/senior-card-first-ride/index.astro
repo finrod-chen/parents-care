@@ -1,0 +1,44 @@
+---
+import GuidePage from '../../../components/GuidePage.astro';
+import { find } from '../../../lib/data';
+import { countyName, type CountySlug } from '../../../lib/counties';
+
+const counties = ['yunlin', 'taoyuan', 'penghu', 'yilan'] satisfies CountySlug[];
+const entries = counties.flatMap((county) => {
+  const entry = find('senior-card', county);
+  return entry?.status === 'verified' ? [entry] : [];
+});
+const sources = entries.map((entry) => ({
+  label: countyName(entry.county) + '敬老卡公告',
+  url: entry.source_url,
+}));
+const related = entries.map((entry) => ({
+  label: countyName(entry.county) + '敬老卡申請與使用規定',
+  href: `/senior-card/${entry.county}/`,
+}));
+---
+<GuidePage
+  slug="senior-card-first-ride"
+  lead="第一次陪爸媽用敬老卡搭車，先查發卡縣市的補助方式、這一段路線有沒有優惠，以及票卡需不需要先儲值。即使都叫敬老卡，付款方式也可能不同。"
+  sources={sources}
+  related={related}
+>
+  <h2>先確認是扣點、免費搭乘，還是儲值後買半價票</h2>
+  <ul>
+    <li><strong>扣社福點數：</strong>例如桃園，持卡搭指定運具可使用社福點數。出門前查這段車程可折抵多少，以及差額如何支付。</li>
+    <li><strong>指定路線免費：</strong>例如雲林，簽約的縣內公車路線可免費搭乘。先對車號和路線，別只看車輛是否停靠在縣內。</li>
+    <li><strong>使用自己的儲值金：</strong>例如澎湖，社福卡須先自行儲值，再依適用運具享半價。宜蘭也有指定客運免費與儲值後享半價的運具，查詢時要分開看。</li>
+  </ul>
+
+  <h2>跨縣市或轉乘時，每一段分開查</h2>
+  <p>記下發卡縣市、路線或班次、上下車站。先看發卡縣市的公告，再向運輸業者核對該段能否使用這張卡、適用的是社福點數還是敬老票價，以及上車或下車何時要刷卡。</p>
+  <p>例如先搭縣內公車，再轉乘國道客運，同一張卡在兩段車程的折抵方式可能不同。遇到公告沒列出的班次，可先問業者票價，並備好可支付差額的方式。</p>
+
+  <h2>陪爸媽搭車前的三項確認</h2>
+  <ol>
+    <li>帶本人符合資格的卡片，出門前確認是否需要本人出示證件。</li>
+    <li>路線符合優惠時，確認票卡的社福點數或自行儲值金能否支付。</li>
+    <li>刷卡後有疑問，保留時間、路線、上下車站及扣款紀錄，再詢問承運業者或發卡單位。</li>
+  </ol>
+  <p>想先知道各地每月給多少點，可看<a href="/guides/senior-card-compare/">各縣市敬老卡比較</a>。</p>
+</GuidePage>
