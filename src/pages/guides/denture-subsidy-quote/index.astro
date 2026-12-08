@@ -1,0 +1,32 @@
+---
+import GuidePage from '../../../components/GuidePage.astro';
+import { find } from '../../../lib/data';
+
+const entries = [find('denture-subsidy', 'taichung'), find('denture-subsidy', 'keelung')];
+const sources = entries.flatMap((entry) =>
+  entry?.status === 'verified'
+    ? [{ label: entry.county === 'taichung' ? '臺中市假牙補助公告' : '基隆市假牙補助公告', url: entry.source_url }]
+    : []
+);
+---
+<GuidePage slug="denture-subsidy-quote"
+  lead="看到老人假牙補助寫「最高 4 萬元」，先找出這個上限對應的方案及假牙種類。拿到牙科估價單時，請院所把可送審項目、額外費用及預估自付額分開列明。"
+  sources={sources}
+  related={[
+    { href: '/denture-subsidy/taichung/', label: '臺中各方案的假牙補助上限' },
+    { href: '/denture-subsidy/keelung/', label: '基隆各方案的假牙補助上限' },
+    { href: '/guides/denture-subsidy-before-you-apply/', label: '送審前確認核准、年限與名額' },
+  ]}
+>
+  <h2>先把估價單和公告的補助項目對起來</h2>
+  <p>看估價單寫的是單顎全口、雙顎全口還是部分活動假牙。單顎是上顎或下顎其中一邊。公告若列的是雙顎全口上限，就要另外找是否有單顎或部分假牙的金額。</p>
+  <p>以站內整理的 115 年方案為例，臺中一般長者方案的雙顎全口上限為 44,000 元，單顎全口為 22,000 元。基隆的條件和額度則須先區分市府的兩種方案。這些是公告額度示例，查詢是否仍可送件時請看當地當年度公告。</p>
+
+  <h2>看診時請院所列出三項金額</h2>
+  <ol>
+    <li>本次假牙方案的總估價，並註明製作範圍。</li>
+    <li>依對應補助方案可送審的項目與預估金額。</li>
+    <li>預估自付額，列明額外處置、掛號或其他費用是否已包含。</li>
+  </ol>
+  <p>例如估價 30,000 元，最後核定補助 22,000 元，在沒有其他收費的情況下，自付差額是 8,000 元。付款前再確認是否還有分開計價的費用，以及由院所扣抵還是需要先墊付。</p>
+</GuidePage>

@@ -1,0 +1,29 @@
+---
+import GuidePage from '../../../components/GuidePage.astro';
+import { find } from '../../../lib/data';
+
+const sources = [find('senior-card', 'yunlin'), find('senior-card', 'chiayi-county')].flatMap((entry) =>
+  entry?.status === 'verified' ? [{ label: entry.items[0]!.name, url: entry.source_url }] : []
+);
+---
+<GuidePage slug="senior-card-replacement"
+  lead="敬老卡找不到，先向原發卡縣市確認怎麼通報遺失，再問補卡由哪個窗口受理。卡片不能刷時，也可以先問窗口是否需要帶舊卡檢查。"
+  sources={sources}
+  related={[
+    { href: '/senior-card/yunlin/', label: '雲林敬老卡：通報遺失與換卡規定' },
+    { href: '/senior-card/chiayi-county/', label: '嘉義縣敬老卡：補換卡費用與申辦窗口' },
+    { href: '/senior-card/', label: '查其他發卡縣市的敬老卡窗口' },
+  ]}
+>
+  <h2>卡片遺失和卡片損壞，處理方式有什麼不同？</h2>
+  <p>找不到卡片時，向窗口說明最後一次使用的時間，確認是否需要另外向票卡公司辦理掛失。卡片還在手上但無法刷卡時，先留著舊卡，詢問要帶到哪裡檢查或換卡。若只在特定路線刷卡失敗，可同步向業者確認該路線是否適用敬老優惠。</p>
+
+  <h2>雲林與嘉義縣的補換規定舉例</h2>
+  <ul>
+    <li><strong>雲林縣：</strong>卡片遺失應通報。因遺失或人為損壞重製時，縣府負擔製卡費的次數為每兩年一次，從第一次重製換卡日起算，超過次數由持卡人自付。</li>
+    <li><strong>嘉義縣：</strong>補換卡須自付 85 元製卡費，先依社會局公告辦理匯款，再持證明至公所。舊卡仍在手上且要辦理自儲金退費時，可持舊卡與存摺封面影本到公所填票卡處理單。</li>
+  </ul>
+
+  <h2>出門前確認費用、文件與卡內餘額</h2>
+  <p>先問補卡費用及付款方式，再確認本人是否要到場、代辦需要哪些文件，以及多久能領新卡。卡內有自行加值的金額時，另外問能否退費或轉移。社福點數是否重新載入，請依發卡縣市的規則確認。</p>
+</GuidePage>

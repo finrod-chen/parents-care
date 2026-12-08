@@ -1,0 +1,32 @@
+---
+import GuidePage from '../../../components/GuidePage.astro';
+import { national } from '../../../lib/national';
+
+const { sources } = national().allowance;
+---
+<GuidePage slug="elderly-allowance-overlap"
+  lead="爸媽已領其他年金或津貼時，先找出核定通知上的給付全名。中低收入老人生活津貼與部分給付有擇一規定，正式申請前可請公所確認原給付與新給付如何銜接。"
+  sources={sources.slice(0, 1)}
+  related={[
+    { href: '/low-income-elderly-allowance/', label: '中低收入老人生活津貼資格檢核' },
+    { href: '/guides/elderly-allowance-self-check/', label: '收入、財產與居住條件逐項檢查' },
+  ]}
+>
+  <h2>哪些給付需要擇一？</h2>
+  <p>依《中低收入老人生活津貼發給辦法》，同時符合該津貼與下列給付資格時，只能擇一領取。</p>
+  <ul>
+    <li>老年農民福利津貼。</li>
+    <li>國民年金老年基本保證年金。</li>
+    <li>國民年金身心障礙基本保證年金。</li>
+    <li>身心障礙者生活補助費。</li>
+  </ul>
+  <p>家裡若把不同給付都叫做「老人年金」，請以核定通知全名和發給機關辨認。國民年金老年基本保證年金有特定的給付名稱，手上的通知若只寫其他名稱，可以先請受理公所確認適用規則。</p>
+
+  <h2>有意換領時，先確認資格與起算月份</h2>
+  <ol>
+    <li>找出目前給付的核定通知，記下全名、最近一次給付金額及發給機關。</li>
+    <li>向戶籍地公所確認新津貼的資格、預估核定級別，以及這筆舊給付如何納入審查。</li>
+    <li>確認需由哪個機關辦理選領或停發，並核對原給付的最後發放月份與新津貼的起算月份。</li>
+  </ol>
+  <p>如果查的是一次性重陽敬老金，可另外查<a href="/chongyang-bonus/">戶籍縣市的年度公告</a>，並向承辦窗口確認當地發放資格。</p>
+</GuidePage>

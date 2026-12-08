@@ -8,6 +8,30 @@ export type Guide = { slug: string; title: string; description: string; publishe
 
 export const GUIDES: Guide[] = [
   {
+    slug: 'senior-card-replacement',
+    title: '敬老卡遺失或壞了怎麼辦？通報、補卡與餘額',
+    description: '敬老卡找不到或刷不過時，先確認通報與補卡窗口。用雲林、嘉義縣說明補換費用、舊卡和自行儲值金怎麼處理。',
+    published: '2026-12-08',
+    modified: '2026-12-08',
+    illust: 'give-seat',
+  },
+  {
+    slug: 'denture-subsidy-quote',
+    title: '老人假牙補助怎麼看估價單？單顎、雙顎與自付額',
+    description: '用臺中和基隆的方案說明假牙補助上限怎麼看。對照單顎、雙顎和部分活動假牙，問清核定金額與自付差額。',
+    published: '2026-12-08',
+    modified: '2026-12-08',
+    illust: 'denture',
+  },
+  {
+    slug: 'elderly-allowance-overlap',
+    title: '中低收入老人生活津貼可以和其他年金同領嗎？',
+    description: '爸媽已領老農津貼、國民年金基本保證年金或身障生活補助費時，查哪些給付要擇一，以及換領前要確認哪些月份。',
+    published: '2026-12-08',
+    modified: '2026-12-08',
+    illust: 'grandparents-smile',
+  },
+  {
     slug: 'senior-card-first-ride',
     title: '敬老卡第一次搭車怎麼用？點數、半價與轉乘',
     description: '陪爸媽第一次用敬老卡搭車，先確認指定路線、社福點數和儲值金。用雲林、桃園、澎湖、宜蘭的制度說明搭車前怎麼查。',
