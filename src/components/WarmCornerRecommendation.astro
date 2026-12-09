@@ -1,0 +1,25 @@
+---
+import HeadingIcon from './HeadingIcon.astro';
+import { CAREGIVER_GUIDES } from '../lib/guides';
+
+const articles = CAREGIVER_GUIDES.map(({ slug, title }) => ({ href: `/guides/${slug}/`, title }));
+const first = articles[0];
+---
+{first && (
+  <aside aria-labelledby="warm-corner-h" class="mt-10 rounded-xl border border-line bg-surface-muted p-4" data-warm-corner={JSON.stringify(articles)}>
+    <h2 id="warm-corner-h" class="flex items-center gap-2 font-semibold"><HeadingIcon name="heart" size="small" />溫馨角落</h2>
+    <a data-warm-article class="mt-2 block font-medium text-accent-strong underline underline-offset-2" href={first.href}>{first.title}</a>
+    <a class="mt-1 inline-block text-sm text-accent-strong underline underline-offset-2" href="/warm-corner/">看全部溫馨角落文章</a>
+  </aside>
+)}
+
+<script>
+  for (const section of document.querySelectorAll<HTMLElement>('[data-warm-corner]')) {
+    const link = section.querySelector<HTMLAnchorElement>('[data-warm-article]');
+    const articles: { href: string; title: string }[] = JSON.parse(section.dataset.warmCorner ?? '[]');
+    const article = articles[Math.floor(Math.random() * articles.length)];
+    if (!link || !article) continue;
+    link.href = article.href;
+    link.textContent = article.title;
+  }
+</script>

@@ -1,0 +1,19 @@
+---
+import GuidePage from '../../../components/GuidePage.astro';
+
+const sources = [
+  { label: 'Family Caregiver Alliance｜家庭照顧者如何照顧自己', url: 'https://www.caregiver.org/resource/taking-care-you-self-care-family-caregivers/' },
+];
+---
+<GuidePage
+  slug="caregiver-after-a-hard-day"
+  lead="收好藥袋，關了客廳的燈，你還在想明早的車要幾點叫。照顧的事有時會一路跟到枕頭邊。今晚可以先把明早需要記得的那一件事放到紙上，給自己一個收尾的時刻。"
+  sources={sources}
+  related={[{ href: '/warm-corner/', label: '回溫馨角落看更多照顧者文章' }, { href: '/guides/caregiver-rest-without-guilt/', label: '替自己安排一段有人接手的休息時間' }]}
+>
+  <h2>只寫下明早要接著做的事</h2>
+  <p>「九點打給診所，確認爸的回診時間。」寫一件夠具體的事，把紙放在早上看得到的地方。若另有今晚必須處理的照顧工作，和明早的待辦分開記，心裡比較不會一直混著算。</p>
+  <h2>把收尾交給一個熟悉的動作</h2>
+  <p>洗完杯子、換下外出的衣服，或坐在窗邊聽一首歌。挑一件平常就做得到的事。還需要留意長輩狀況時，先確認呼叫方式，或和家人說清楚今晚誰接哪一段。</p>
+  <p>明早還會有事要做。此刻先喝口水，讓今天停在這裡一會兒。</p>
+</GuidePage>

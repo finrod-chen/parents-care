@@ -1,0 +1,19 @@
+---
+import GuidePage from '../../../components/GuidePage.astro';
+
+const sources = [
+  { label: 'Mayo Clinic｜照顧壓力與照顧者自我照顧', url: 'https://www.mayoclinic.org/healthy-lifestyle/stress-management/in-depth/caregiver-stress/art-20044784' },
+];
+---
+<GuidePage
+  slug="caregiver-missing-the-way-things-were"
+  lead="以前逢年過節，都是媽站在廚房指揮。現在你把湯端到她旁邊，忽然很想再聽一次她嫌你鹽放太早。照顧日常裡，有時一件很小的事，就會讓人想起以前的日子。"
+  sources={sources}
+  related={[{ href: '/warm-corner/', label: '回溫馨角落看更多照顧者文章' }, { href: '/guides/caregiver-after-a-hard-day/', label: '忙完照顧的事，怎麼讓今天慢慢收尾？' }]}
+>
+  <h2>可以先說出你想念的是什麼</h2>
+  <p>你想念的也許是以前一起買菜的路、出門前那句叮嚀，或有事時能找爸媽商量的感覺。可以寫一句，或傳給熟悉你們的家人：「今天煮湯，突然想起媽以前都會在旁邊提醒我。」</p>
+  <h2>挑一件現在還能一起做的小事</h2>
+  <p>如果爸媽願意，可以請他們選一首老歌、挑一張照片，或者聽你說一道家常菜。能聊幾分鐘就幾分鐘。若對方今天想休息，改天有精神再試也可以。</p>
+  <p>想念可以慢慢說。若低落持續影響睡眠、飲食或日常，也可以找信任的人聊聊，或向醫療與心理專業人員尋求支持。</p>
+</GuidePage>

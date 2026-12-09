@@ -31,7 +31,7 @@ if (faq.length) ld.push(faqLd(faq));
     <div class="flex flex-col-reverse items-center gap-4 rounded-3xl bg-hero p-5 sm:flex-row sm:justify-between">
       <div>
         <h1 class="text-2xl font-semibold sm:text-3xl">{g.title}</h1>
-        <p class="mt-2 text-sm text-text-secondary">{EDITOR_NAME}｜首次發布 {g.published}｜最後查證 {g.modified}</p>
+        <p class="mt-2 text-sm text-text-secondary">{EDITOR_NAME}｜首次發布 {g.published}｜{g.category === 'support' ? '最後更新' : '最後查證'} {g.modified}</p>
       </div>
       <Illust id={g.illust} width={150} priority />
     </div>
@@ -41,7 +41,7 @@ if (faq.length) ld.push(faqLd(faq));
     </div>
     {faq.length > 0 && <Faq faq={faq} />}
     <section aria-labelledby="src-h" class="mt-10">
-      <h2 id="src-h" class="mb-2 text-xl font-semibold">資料來源</h2>
+      <h2 id="src-h" class="mb-2 text-xl font-semibold">{g.category === 'support' ? '延伸閱讀' : '資料來源'}</h2>
       <ul class="list-disc space-y-1 pl-5">
         {sources.map((s) => <li><a class={link} href={s.url} rel="noopener">{s.label}</a></li>)}
       </ul>

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Breadcrumb from './Breadcrumb.astro';
 import Faq from './Faq.astro';
+import WarmCornerRecommendation from './WarmCornerRecommendation.astro';
 import Callout from './Callout.astro';
 import ItemCard from './ItemCard.astro';
 import VerifiedBadge from './VerifiedBadge.astro';
@@ -128,6 +129,7 @@ const sources = verified
           <ul>{entry.public_notes.map((n) => <li>{n}</li>)}</ul>
         </Callout>
       )}
+      <WarmCornerRecommendation />
       <Faq faq={entry.faq} />
     </>
   ) : (

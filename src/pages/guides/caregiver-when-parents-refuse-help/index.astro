@@ -1,0 +1,19 @@
+---
+import GuidePage from '../../../components/GuidePage.astro';
+
+const sources = [
+  { label: '衛生福利部｜1966 長照服務專區', url: 'https://1966.gov.tw/' },
+];
+---
+<GuidePage
+  slug="caregiver-when-parents-refuse-help"
+  lead="你想陪爸去買菜，他擺擺手說：「我自己來。」你擔心他提太重，他可能只是想照平常的方式過早晨。可以先問他最想保留哪一段，再商量你能幫上的一小步。"
+  sources={sources}
+  related={[{ href: '/warm-corner/', label: '回溫馨角落看更多照顧者文章' }, { href: '/guides/caregiver-family-sharing/', label: '怎麼請家人分工照顧爸媽' }]}
+>
+  <h2>把你的擔心說成一件具體的事</h2>
+  <p>例如：「我看到你回來時兩手提滿，開門有點吃力。我可以在樓下等你，幫忙提上來嗎？」讓爸媽知道你留意到什麼，也留時間聽他們在意的是哪一部分。</p>
+  <h2>邀請對方選一個做得到的安排</h2>
+  <p>也許媽媽想自己挑菜、結帳，願意讓你幫忙送回家。也許爸爸先願意試一次，下週再決定要不要繼續。把時間和範圍講小一點，雙方比較知道自己答應了什麼。</p>
+  <p>若牽涉反覆跌倒、用藥或明顯安全疑慮，可以先記下具體情況，帶去跟醫療團隊或個管員討論。也可以問爸媽，願不願意一起去聽聽有什麼做法。</p>
+</GuidePage>

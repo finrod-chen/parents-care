@@ -1,0 +1,26 @@
+---
+import GuidePage from '../../../components/GuidePage.astro';
+
+const sources = [
+  { label: 'Mayo Clinic｜照顧壓力與照顧者自我照顧', url: 'https://www.mayoclinic.org/healthy-lifestyle/stress-management/in-depth/caregiver-stress/art-20044784' },
+];
+---
+<GuidePage
+  slug="caregiver-guilt-after-losing-patience"
+  lead="爸媽又問了一遍明天幾點出門，你口氣重了些。等他們睡了，你把那句話在心裡重播好幾次。今晚可以先把這件事拆成兩個小問題：我想怎麼跟爸媽說，以及什麼讓我今天特別難耐心回答。"
+  sources={sources}
+  related={[
+    { href: '/guides/caregiver-rest-without-guilt/', label: '照顧爸媽好累，可以先休息一下嗎？' },
+    { href: '/guides/caregiver-family-sharing/', label: '怎麼請家人分工照顧爸媽' },
+  ]}
+>
+  <h2>道歉可以很短</h2>
+  <p>等彼此都安定一點，可以說：「我剛剛講話太急，嚇到你了。對不起，我們再一起看一次明天的時間。」先承認自己的口氣，把當下要做的事說清楚，留一點時間給對方回應。</p>
+
+  <h2>回想那一刻，你還缺什麼？</h2>
+  <p>也許你晚餐還沒吃，或連續幾晚都在聽爸媽有沒有起床。試著把「我怎麼這麼沒耐心」寫成一句具體的話，例如「我需要有人接手晚餐後的那半小時」。寫得越具體，越容易知道可以找誰幫忙。</p>
+
+  <h2>替下次先留一個停頓</h2>
+  <p>如果眼前的照顧暫時能安全停下，可以先說「我去喝杯水，等一下回來」，讓自己坐一會兒。若長輩不能獨處，先請在場的人接手。當睡不好、易怒或低落已經反覆影響生活，也可以找信任的人聊聊，或向醫療、心理專業人員尋求支持。</p>
+  <p>明天可以從一件小事開始：把回診時間寫在爸媽看得到的地方，或請家人替你接一次電話。修補那一刻，也給接下來的自己留一點空間。</p>
+</GuidePage>
