@@ -1,0 +1,17 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import HeadingIcon from '../../components/HeadingIcon.astro';
+import WelfareMap from '../../components/WelfareMap.astro';
+import { breadcrumbLd, withSite } from '../../lib/seo';
+
+const path = '/welfare-map/';
+const crumbs = [{ name: '首頁', path: '/' }, { name: '福利地圖', path }];
+
+---
+<Base title={withSite('台灣福利地圖｜22 縣市老人福利')} description="在台灣福利地圖選擇戶籍縣市，查看 22 縣市的重陽敬老金、假牙補助與敬老卡資格、金額和申請方式。" path={path} jsonLd={[breadcrumbLd(crumbs)]}>
+  <Breadcrumb crumbs={crumbs} />
+  <h1 class="flex items-center gap-2.5 text-2xl font-semibold sm:text-3xl"><HeadingIcon name="map" /><span>福利地圖</span></h1>
+  <p class="mt-2 text-lg">點選長輩的戶籍縣市，查看當地的重陽敬老金、假牙補助與敬老卡。</p>
+  <WelfareMap />
+</Base>

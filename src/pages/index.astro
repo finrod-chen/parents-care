@@ -4,11 +4,14 @@ import HomeFinder from '../islands/HomeFinder';
 import { TOPICS } from '../lib/topics';
 import { COUNTIES } from '../lib/counties';
 import { all, lastmodFor } from '../lib/data';
-import { GUIDES } from '../lib/guides';
+import GuideDirectoryTable from '../components/GuideDirectoryTable.astro';
+import WelfareMap from '../components/WelfareMap.astro';
 import { SITE_NAME, SITE_URL } from '../lib/site';
 import { breadcrumbLd, organizationLd, websiteLd } from '../lib/seo';
 import Illust from '../components/Illust.astro';
+import HeadingIcon from '../components/HeadingIcon.astro';
 
+const topicIcons = { 'chongyang-bonus': 'gift', 'denture-subsidy': 'tooth', 'senior-card': 'card' } as const;
 const availability: Record<string, Record<string, 'verified' | 'todo'>> = {};
 const latestVerified = lastmodFor(`${SITE_URL}/`);
 const verifiedCount = all().filter((e) => e.status === 'verified').length;
@@ -22,7 +25,7 @@ for (const e of all()) (availability[e.topic] ??= {})[e.county] = e.status;
 >
   <section class="flex flex-col-reverse items-center gap-4 rounded-3xl bg-hero p-6 sm:flex-row sm:justify-between">
     <div>
-      <h1 class="text-2xl font-semibold sm:text-3xl">爸媽可以領什麼福利？照顧要花多少？</h1>
+      <h1 class="flex items-center gap-2.5 text-2xl font-semibold sm:text-3xl"><HeadingIcon name="heart" /><span>爸媽可以領什麼福利？照顧要花多少？</span></h1>
       <p class="mt-3 text-lg">輸入爸媽幾歲、住哪個縣市，就能找到對應的補助項目；每筆都附官方來源與查證日期。</p>
     </div>
     <Illust id="grandparents-smile" width={240} priority />
@@ -31,17 +34,17 @@ for (const e of all()) (availability[e.topic] ??= {})[e.county] = e.status;
   <section aria-labelledby="find-h" class="mt-6 rounded-xl border border-line bg-surface p-4 sm:p-6">
     <div class="flex items-center gap-3">
       <Illust id="worried-daughter" width={88} />
-      <h2 id="find-h" class="text-xl font-semibold">依年齡與縣市查詢</h2>
+      <h2 id="find-h" class="flex items-center gap-2.5 text-xl font-semibold"><HeadingIcon name="search" /><span>依年齡與縣市查詢</span></h2>
     </div>
     <div class="mt-3"><HomeFinder client:load topics={TOPICS.map((t) => ({ slug: t.slug, title: t.title }))} counties={COUNTIES.map((c) => ({ slug: c.slug, name: c.name }))} availability={availability} /></div>
   </section>
 
   <section aria-labelledby="topics-h" class="mt-10">
-    <h2 id="topics-h" class="mb-3 text-xl font-semibold">福利項目</h2>
+    <h2 id="topics-h" class="flex items-center gap-2.5 mb-3 text-xl font-semibold"><HeadingIcon name="grid" /><span>福利項目</span></h2>
     <ul class="grid gap-3 sm:grid-cols-3">
       {TOPICS.map((t) => (
         <li class="rounded-xl border border-line bg-surface p-4">
-          <a class="font-medium text-accent-strong underline underline-offset-2" href={`/${t.slug}/`}>{t.title}</a>
+          <a class="inline-flex items-center gap-2 font-medium text-accent-strong underline underline-offset-2" href={`/${t.slug}/`}><HeadingIcon name={topicIcons[t.slug]} size="small" /><span>{t.title}</span></a>
           <p class="mt-1 text-sm">{t.intro}</p>
         </li>
       ))}
@@ -49,7 +52,7 @@ for (const e of all()) (availability[e.topic] ??= {})[e.county] = e.status;
   </section>
 
   <section aria-labelledby="about-h" class="mt-10">
-    <h2 id="about-h" class="mb-2 text-xl font-semibold">{SITE_NAME}在做什麼</h2>
+    <h2 id="about-h" class="flex items-center gap-2.5 mb-2 text-xl font-semibold"><HeadingIcon name="info" /><span>{SITE_NAME}在做什麼</span></h2>
     <div class="max-w-[40em] space-y-3">
       <p>長輩的補助散在各縣市政府的網站，同一個項目在不同縣市的年齡、金額、申請地點都不一樣。{SITE_NAME}把重陽敬老金、老人假牙補助、敬老卡這三類常被問到的福利，依 22 個縣市整理成同一種格式，方便子女直接比較，也能把長照與外籍看護的費用算清楚。</p>
       <p>每個縣市頁都附官方來源連結和資料查證日期。我們只採用縣市政府與主管機關公告的內容；官方沒有公布的欄位，頁面上會寫「依公告為準」或「請洽承辦單位」，不會用推測補上。查證流程與全部來源請看<a class="text-accent-strong underline underline-offset-2" href="/sources/">資料來源與更新方式</a>，網站的立場與限制請看<a class="text-accent-strong underline underline-offset-2" href="/about/">關於我們</a>。</p>
@@ -57,41 +60,31 @@ for (const e of all()) (availability[e.topic] ??= {})[e.county] = e.status;
   </section>
 
   <section aria-labelledby="guides-h" class="mt-10">
-    <h2 id="guides-h" class="mb-3 text-xl font-semibold">照顧與申請指南</h2>
-    <ul class="grid gap-3 sm:grid-cols-2">
-      {GUIDES.map((g) => (
-        <li class="rounded-xl border border-line bg-surface p-4">
-          <a class="font-medium text-accent-strong underline underline-offset-2" href={`/guides/${g.slug}/`}>{g.title}</a>
-        </li>
-      ))}
-    </ul>
+    <h2 id="guides-h" class="flex items-center gap-2.5 mb-3 text-xl font-semibold"><HeadingIcon name="book" /><span>照顧與申請指南</span></h2>
+    <GuideDirectoryTable labelledBy="guides-h" />
     <p class="mt-3"><a class="text-accent-strong underline underline-offset-2" href="/guides/">看全部指南</a></p>
   </section>
 
-  <section aria-labelledby="update-h" class="mt-10">
-    <h2 id="update-h" class="mb-2 text-xl font-semibold">資料更新狀況</h2>
-    <p class="max-w-[40em]">目前已查證 {verifiedCount} 個縣市頁，最近一次查證日是 {latestVerified}。資料每年重新對照官方公告，超過一年沒查證的內容不會繼續顯示。發現與官方不符，請<a class="text-accent-strong underline underline-offset-2" href="/contact/">告訴我們</a>。</p>
-  </section>
-
-  <section aria-labelledby="county-h" class="mt-10">
-    <h2 id="county-h" class="mb-2 text-xl font-semibold">依縣市查老人福利</h2>
-    <p class="mb-3 max-w-[40em]">選擇爸媽戶籍所在的縣市，一頁看完該縣市的敬老卡、假牙補助與重陽敬老金。</p>
-    <ul class="grid grid-cols-2 gap-x-4 gap-y-1 sm:grid-cols-4">
-      {COUNTIES.map((c) => <li><a class="inline-block py-1 text-accent-strong underline underline-offset-2" href={`/county/${c.slug}/`}>{c.name}老人福利</a></li>)}
-    </ul>
-  </section>
-
   <section aria-labelledby="tools-h" class="mt-10">
-    <h2 id="tools-h" class="mb-3 text-xl font-semibold">照顧費用試算</h2>
+    <h2 id="tools-h" class="flex items-center gap-2.5 mb-3 text-xl font-semibold"><HeadingIcon name="calculator" /><span>照顧費用試算</span></h2>
     <ul class="grid gap-3 sm:grid-cols-2">
       <li class="rounded-xl border border-line bg-surface p-4">
-        <a class="font-medium text-accent-strong underline underline-offset-2" href="/long-term-care/">長照給付與外籍看護費用試算</a>
+        <a class="inline-flex items-center gap-2 font-medium text-accent-strong underline underline-offset-2" href="/long-term-care/"><HeadingIcon name="calculator" size="small" /><span>長照給付與外籍看護費用試算</span></a>
         <p class="mt-1 text-sm">輸入失能等級與身分別，算出長照額度、部分負擔，並和聘僱外籍看護比較。</p>
       </li>
       <li class="rounded-xl border border-line bg-surface p-4">
-        <a class="font-medium text-accent-strong underline underline-offset-2" href="/low-income-elderly-allowance/">中低收入老人生活津貼資格檢核</a>
+        <a class="inline-flex items-center gap-2 font-medium text-accent-strong underline underline-offset-2" href="/low-income-elderly-allowance/"><HeadingIcon name="wallet" size="small" /><span>中低收入老人生活津貼資格檢核</span></a>
         <p class="mt-1 text-sm">輸入縣市、收入與存款，初步檢核能不能領、每月約多少。</p>
       </li>
     </ul>
+  </section>
+  <section aria-labelledby="county-h" class="mt-10">
+    <h2 id="county-h" class="flex items-center gap-2.5 mb-2 text-xl font-semibold"><HeadingIcon name="map" /><span>福利地圖</span></h2>
+    <p class="max-w-[40em]">點選長輩的戶籍縣市，查看當地的重陽敬老金、假牙補助與敬老卡。</p>
+    <WelfareMap />
+  </section>
+  <section slot="footer" aria-labelledby="update-h" class="mt-6 border-t border-line-subtle pt-4">
+    <h2 id="update-h" class="flex items-center gap-2.5 mb-1 font-semibold text-foreground"><HeadingIcon name="update" size="small" /><span>資料更新狀況</span></h2>
+    <p class="max-w-[40em]">目前已查證 {verifiedCount} 個縣市頁，最近一次查證日是 {latestVerified}。資料每年重新對照官方公告，超過一年沒查證的內容不會繼續顯示。發現與官方不符，請<a class="text-accent-strong underline underline-offset-2" href="/contact/">告訴我們</a>。</p>
   </section>
 </Base>

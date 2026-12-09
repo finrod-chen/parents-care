@@ -1,0 +1,88 @@
+---
+import HeadingIcon from './HeadingIcon.astro';
+import { COUNTIES, type CountySlug } from '../lib/counties';
+// Simplified county boundaries from taiwan-atlas 2021.9.20 (MIT).
+import countyPaths from '../assets/taiwan-county-paths.json';
+
+const islands = [{ slug: 'lienchiang', y: 80 }, { slug: 'kinmen', y: 175 }, { slug: 'penghu', y: 270 }];
+// Label positions are adjusted for legibility. Leader lines identify small counties.
+const labels: Record<CountySlug, [number, number, number?, number?]> = {
+  taipei: [295, 26, 310, 66],
+  'new-taipei': [351, 93, 327, 83],
+  keelung: [358, 51, 325, 58],
+  taoyuan: [260, 76],
+  'hsinchu-city': [187, 83, 250, 97],
+  'hsinchu-county': [263, 108],
+  miaoli: [231, 130],
+  taichung: [234, 167],
+  changhua: [157, 186, 193, 180],
+  nantou: [239, 205],
+  yunlin: [185, 219],
+  'chiayi-city': [136, 237, 206, 225],
+  'chiayi-county': [213, 239],
+  tainan: [189, 269],
+  kaohsiung: [217, 283],
+  pingtung: [208, 328],
+  yilan: [318, 132],
+  hualien: [286, 193],
+  taitung: [263, 267],
+  lienchiang: [61, 148],
+  kinmen: [61, 243],
+  penghu: [61, 339],
+};
+---
+  <div class="mt-6 grid gap-6 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:items-start">
+    <figure class="rounded-xl border border-line bg-surface-muted p-2 sm:p-4">
+      <svg viewBox="0 0 420 410" class="mx-auto block w-full max-w-xl" role="group" aria-labelledby="map-title">
+        <title id="map-title">台灣 22 縣市福利地圖</title>
+        {islands.map(({ slug, y }) => (
+          <a href={`/county/${slug}/`} tabindex="-1" aria-hidden="true">
+            <rect x="7" y={y} width="108" height="79" rx="7" class="inset" />
+          </a>
+        ))}
+        {COUNTIES.map(({ slug, name }) => (
+          <a href={`/county/${slug}/`} aria-label={`${name}老人福利`} class="county-shape">
+            <path d={countyPaths[slug]} fill-rule="evenodd" />
+          </a>
+        ))}
+        {COUNTIES.map(({ slug, name }) => {
+          const [x, y, targetX, targetY] = labels[slug];
+          return (
+            <a href={`/county/${slug}/`} class="county-label" tabindex="-1" aria-hidden="true">
+              {targetX != null && <line x1={x} y1={y} x2={targetX} y2={targetY} />}
+              <rect x={x - 23} y={y - 10} width="46" height="20" rx="4" />
+              <text x={x} y={y} dominant-baseline="central" text-anchor="middle">{name}</text>
+            </a>
+          );
+        })}
+      </svg>
+      <figcaption class="px-2 text-xs text-text-secondary">
+        離島以放大圖顯示。地圖資料：<a class="underline" href="https://github.com/dkaoster/taiwan-atlas">Taiwan Atlas</a>（<a class="underline" href="/taiwan-atlas-license.txt">授權</a>）。
+      </figcaption>
+    </figure>
+    <section aria-labelledby="county-list-h">
+      <h2 id="county-list-h" class="flex items-center gap-2.5 text-xl font-semibold"><HeadingIcon name="pin" /><span>依縣市查福利</span></h2>
+      <ul class="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-3">
+        {COUNTIES.map(({ slug, name }) => (
+          <li><a class="flex min-h-11 items-center justify-center rounded-lg border border-line bg-surface px-1 py-2 text-sm text-accent-strong underline underline-offset-2 hover:bg-accent-subtle" href={`/county/${slug}/`}>{name}</a></li>
+        ))}
+      </ul>
+    </section>
+  </div>
+
+<style>
+  .inset { fill: var(--color-surface); stroke: var(--color-line); }
+  .county-shape path {
+    fill: color-mix(in srgb, var(--color-accent-strong) 28%, var(--color-surface));
+    stroke: var(--color-surface);
+    stroke-width: 1.1;
+  }
+  .county-shape:nth-of-type(3n + 1) path { fill: color-mix(in srgb, var(--color-accent-strong) 38%, var(--color-surface)); }
+  .county-shape:nth-of-type(3n + 2) path { fill: color-mix(in srgb, var(--color-accent-strong) 20%, var(--color-surface)); }
+  .county-shape:hover path,
+  .county-shape:focus-visible path { fill: color-mix(in srgb, var(--color-accent-strong) 62%, var(--color-surface)); stroke: var(--color-accent-strong); stroke-width: 2; }
+  .county-label rect { fill: var(--color-surface); }
+  .county-label line { stroke: var(--color-accent-strong); stroke-width: .8; pointer-events: none; }
+  .county-label text { fill: var(--color-accent-strong); font-size: 11px; font-weight: 600; }
+  .county-label:hover rect { fill: var(--color-accent-subtle); stroke: var(--color-accent-strong); }
+</style>

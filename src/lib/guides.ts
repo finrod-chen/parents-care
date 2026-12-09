@@ -4,11 +4,21 @@
  */
 import type { IllustId } from './illustrations';
 
-export type Guide = { slug: string; title: string; description: string; published: string; modified: string; illust: IllustId };
+export const GUIDE_CATEGORIES = {
+  overview: '福利總覽',
+  care: '長照與看護',
+  card: '敬老卡',
+  allowance: '生活津貼',
+  denture: '假牙補助',
+  chongyang: '重陽敬老金',
+} as const;
+
+export type Guide = { slug: string; category: keyof typeof GUIDE_CATEGORIES; title: string; description: string; published: string; modified: string; illust: IllustId };
 
 export const GUIDES: Guide[] = [
   {
     slug: 'hospital-discharge-long-term-care',
+    category: 'care',
     title: '爸媽出院後怎麼接長照？出院前到返家後的準備',
     description: '出院前先向病房詢問出院準備服務，確認是否可轉介長照。整理返家照顧需求、1966 聯絡方式、評估前要準備的資訊與服務到位前的安排。',
     published: '2026-12-09',
@@ -17,6 +27,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'long-term-care-respite',
+    category: 'care',
     title: '長照喘息服務怎麼申請？資格、1966 專線與自付費用',
     description: '查長照喘息服務申請資格、1966 專線、各等級年度額度與部分負擔。附居家喘息 2 小時的一般戶及其他身分別自付範例。',
     published: '2026-12-09',
@@ -25,6 +36,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'senior-card-replacement',
+    category: 'card',
     title: '敬老卡遺失或壞了怎麼辦？通報、補卡與餘額',
     description: '敬老卡找不到或刷不過時，先確認通報與補卡窗口。用雲林、嘉義縣說明補換費用、舊卡和自行儲值金怎麼處理。',
     published: '2026-12-08',
@@ -33,6 +45,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'denture-subsidy-quote',
+    category: 'denture',
     title: '老人假牙補助怎麼看估價單？單顎、雙顎與自付額',
     description: '用臺中和基隆的方案說明假牙補助上限怎麼看。對照單顎、雙顎和部分活動假牙，問清核定金額與自付差額。',
     published: '2026-12-08',
@@ -41,6 +54,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'elderly-allowance-overlap',
+    category: 'allowance',
     title: '中低收入老人生活津貼可以和其他年金同領嗎？',
     description: '爸媽已領老農津貼、國民年金基本保證年金或身障生活補助費時，查哪些給付要擇一，以及換領前要確認哪些月份。',
     published: '2026-12-08',
@@ -49,6 +63,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'senior-card-first-ride',
+    category: 'card',
     title: '敬老卡第一次搭車怎麼用？點數、半價與轉乘',
     description: '陪爸媽第一次用敬老卡搭車，先確認指定路線、社福點數和儲值金。用雲林、桃園、澎湖、宜蘭的制度說明搭車前怎麼查。',
     published: '2026-12-08',
@@ -57,6 +72,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'senior-benefits-start-here',
+    category: 'overview',
     title: '65 歲老人福利怎麼查？分清敬老金、生活津貼、敬老卡與假牙補助',
     description: '爸媽滿 65 歲後，怎麼查各縣市福利？分清一次性的重陽敬老金、按月給付的生活津貼，以及搭車與裝假牙的補助。',
     published: '2026-12-08',
@@ -65,6 +81,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'long-term-care-application',
+    category: 'care',
     title: '長照怎麼申請？1966 專線、資格與評估流程',
     description: '第一次申請長照可撥 1966 或聯絡照管中心。查長照申請資格、評估要準備什麼，以及等級核定後怎麼安排照顧服務。',
     published: '2026-12-04',
@@ -73,6 +90,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'long-term-care-quota',
+    category: 'care',
     title: '長照額度怎麼用：每月額度、自付比率與用不完會怎樣',
     description: '長照需要等級 2 到 8 級的每月額度、三種身分別的自付比率、超過額度的費用，以及額度的保留與歸零規則。',
     published: '2026-12-04',
@@ -81,6 +99,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'foreign-caregiver-and-long-term-care',
+    category: 'care',
     title: '請外籍看護還能用長照嗎：額度 30% 與就業安定費說明',
     description: '聘僱外籍家庭看護後，長照額度只剩 30%、不能用在哪些服務，以及就業安定費多少、哪些身分免繳，並附費用比較的自填表。',
     published: '2026-12-04',
@@ -89,6 +108,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'elderly-allowance-self-check',
+    category: 'allowance',
     title: '中低收入老人生活津貼：資格自我檢查五步驟',
     description: '年齡、居住、收入、存款、不動產與不可同領的津貼，逐項檢查爸媽符不符合，以及金額分兩級的算法。',
     published: '2026-12-04',
@@ -97,6 +117,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'chongyang-bonus-missed',
+    category: 'chongyang',
     title: '重陽禮金沒領到怎麼辦：各縣市補領期限與逾期規定整理',
     description: '爸媽忘了申請或沒收到重陽敬老禮金？依各縣市已查證的公告，整理哪些縣市還能補領、補領到哪天，以及哪些縣市明載逾期視同放棄。',
     published: '2026-12-04',
@@ -105,6 +126,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'denture-subsidy-before-you-apply',
+    category: 'denture',
     title: '老人假牙補助申請前要知道的事：先核准、5 年限制與名額',
     description: '各縣市老人假牙補助最常見的規定：要先核准才能做、同一部位有年限、經費用罄就停。從 22 縣市資料統計出共同模式與差別。',
     published: '2026-12-04',
@@ -113,6 +135,7 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'senior-card-compare',
+    category: 'card',
     title: '敬老卡怎麼比：每月點數、免費搭乘與半價的 22 縣市差別',
     description: '各縣市敬老卡有的是每月補助點數、有的是公車免費、有的是半價。整理每月點數的高低順序，以及點數制與非點數制的差別。',
     published: '2026-12-04',
