@@ -1,0 +1,27 @@
+---
+import GuidePage from '../../../components/GuidePage.astro';
+
+const sources = [
+  { label: 'Family Caregiver Alliance｜家庭照顧者如何照顧自己', url: 'https://www.caregiver.org/resource/taking-care-you-self-care-family-caregivers/' },
+  { label: '衛生福利部｜1966 長照服務專區', url: 'https://1966.gov.tw/' },
+];
+---
+<GuidePage
+  slug="caregiver-rest-without-guilt"
+  lead="終於有人來陪爸媽，你坐下來，手卻還在滑手機看藥單。當生活每天都圍著照顧轉，有空時一時不知道怎麼休息，很可以理解。先想一件你想暫時放下的工作，安排一段有人接手的時間。"
+  sources={sources}
+  related={[
+    { href: '/guides/long-term-care-respite/', label: '查長照喘息服務資格、申請流程與費用' },
+    { href: '/guides/caregiver-family-sharing/', label: '怎麼請家人分工照顧爸媽' },
+  ]}
+>
+  <h2>先從一段有起訖的空檔開始</h2>
+  <p>可以先從週六上午吃一頓安靜的早餐，或是晚餐後出門走半小時。先確認爸媽這段時間需要什麼協助、由誰接手，再把那段空檔寫進行事曆。</p>
+
+  <h2>把請人幫忙說得具體一點</h2>
+  <p>你可以說：「週六十點到十一點，你能來陪爸吃早餐嗎？水杯跟藥單在桌上，遇到問題打給我。」把時間、任務和聯絡方式交代清楚，接手的人比較有把握，你也比較能放心出門。</p>
+
+  <h2>暫時找不到人時，還有哪裡可以問？</h2>
+  <p>如果家人很難排班，可以撥 1966 詢問所在地的長照服務。已使用長照的家庭，可以跟個管員說明最需要替手的時段，詢問喘息服務的資格與安排。</p>
+  <p>那半小時可以散步、補眠，或只是把一頓飯吃完。把今天的事做完很重要，留點力氣給明天也很重要。</p>
+</GuidePage>

@@ -1,0 +1,29 @@
+---
+import Base from '../../layouts/Base.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Illust from '../../components/Illust.astro';
+import HeadingIcon from '../../components/HeadingIcon.astro';
+import { CAREGIVER_GUIDES } from '../../lib/guides';
+import { breadcrumbLd, withSite } from '../../lib/seo';
+
+const path = '/warm-corner/';
+const crumbs = [{ name: '首頁', path: '/' }, { name: '溫馨角落', path }];
+---
+<Base title={withSite('溫馨角落｜給家庭照顧者的文章')} description="寫給照顧爸媽的你。從休息、家人分工、照顧中的愧疚，到想念以前的日子，陪你整理每天遇到的難題。" path={path} jsonLd={[breadcrumbLd(crumbs)]}>
+  <Breadcrumb crumbs={crumbs} />
+  <section class="flex flex-col-reverse items-center gap-4 rounded-3xl bg-hero p-6 sm:flex-row sm:justify-between">
+    <div>
+      <h1 class="flex items-center gap-2.5 text-2xl font-semibold sm:text-3xl"><HeadingIcon name="heart" />溫馨角落</h1>
+      <p class="mt-3 max-w-[40em] text-lg">照顧爸媽的日子，有時忙得只顧得上下一件事。想歇一會兒時，可以挑一篇和今天的心情最接近的文章來讀。</p>
+    </div>
+    <Illust id="grandparents-smile" width={150} priority />
+  </section>
+  <ul class="mt-6 grid gap-3 sm:grid-cols-2">
+    {CAREGIVER_GUIDES.map((guide) => (
+      <li class="rounded-xl border border-line bg-surface p-4">
+        <h2 class="font-semibold"><a class="text-accent-strong underline underline-offset-2" href={`/guides/${guide.slug}/`}>{guide.title}</a></h2>
+        <p class="mt-2 text-sm text-text-secondary">{guide.description}</p>
+      </li>
+    ))}
+  </ul>
+</Base>

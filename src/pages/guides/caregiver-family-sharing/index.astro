@@ -1,0 +1,26 @@
+---
+import GuidePage from '../../../components/GuidePage.astro';
+
+const sources = [
+  { label: 'Family Caregiver Alliance｜如何開家庭會議', url: 'https://www.caregiver.org/resource/holding-family-meeting/' },
+];
+---
+<GuidePage
+  slug="caregiver-family-sharing"
+  lead="兄弟姊妹在群組裡說「辛苦了，有需要就說」，但你知道明早又是自己請假陪診。你可以先把最佔時間的一件事說清楚，問誰能接手。一次談成一件，就能少一件每週都得重新想辦法的事。"
+  sources={sources}
+  related={[
+    { href: '/guides/caregiver-rest-without-guilt/', label: '照顧爸媽好累，可以先休息一下嗎？' },
+    { href: '/guides/hospital-discharge-long-term-care/', label: '爸媽出院前後的照顧安排' },
+  ]}
+>
+  <h2>先把別人看不到的工作寫下來</h2>
+  <p>陪診之外，可能還有掛號、領藥、採買、連絡照顧服務、核對帳單。記下本週最花時間的三件事，讓家人知道要分的是哪些工作、各在什麼時候需要做，也把長輩能自己決定的事情留給他們。</p>
+
+  <h2>給家人一個可以回答的問題</h2>
+  <p>在群組裡把時間和任務一起寫出來：「媽下週三早上要回診，你能陪診嗎？如果平日不行，這個月能不能固定幫忙網路掛號和確認交通？」住得遠的家人也可以接電話預約、處理訂購或整理帳目。</p>
+
+  <h2>先排一週，約好何時再調整</h2>
+  <p>在群組留一則短訊息，寫上誰負責、哪天做、臨時有事要找誰。先試行一週，到時再問哪個安排做得到、哪裡仍有空缺。若家人有不同意見，可以先把爸媽最急的需求排好，再另約時間談費用和長期輪班。</p>
+  <p>如果談完還是排不出人，可以把最難安排的時段整理出來，向個管員或 1966 詢問能用的外部資源。照顧工作可以慢慢拆開，一項一項找人接。</p>
+</GuidePage>

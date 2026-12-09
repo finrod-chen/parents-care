@@ -32,7 +32,7 @@ const groups = Object.entries(GUIDE_CATEGORIES).map(([category, label]) => ({
               {details && (
                 <>
                   <p class="mt-1 max-w-[40em] text-sm">{guide.description}</p>
-                  <p class="mt-1 text-sm text-text-secondary">最後查證 <time datetime={guide.modified}>{guide.modified}</time></p>
+                  <p class="mt-1 text-sm text-text-secondary">{guide.category === 'support' ? '最後更新' : '最後查證'} <time datetime={guide.modified}>{guide.modified}</time></p>
                 </>
               )}
             </td>

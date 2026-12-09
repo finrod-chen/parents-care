@@ -22,6 +22,7 @@ const NAV = [
   { href: '/welfare-map/', label: '福利地圖' },
   { href: '/long-term-care/', label: '長照試算' },
   { href: '/low-income-elderly-allowance/', label: '津貼檢核' },
+  { href: '/warm-corner/', label: '溫馨角落' },
 ];
 ---
 <!doctype html>
@@ -59,7 +60,7 @@ const NAV = [
           <svg id="nav-icon-open" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
           <svg id="nav-icon-close" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" class="hidden"><path d="M6 6l12 12M18 6L6 18" /></svg>
         </button>
-        <nav id="site-nav" aria-label="主要導覽" class="hidden basis-full flex-col border-t border-line-subtle pt-1 text-base md:flex md:basis-auto md:flex-row md:gap-x-5 md:border-0 md:pt-0 md:text-sm">
+        <nav id="site-nav" aria-label="主要導覽" class="hidden basis-full flex-col border-t border-line-subtle pt-1 text-base md:flex md:basis-auto md:flex-row md:gap-x-3 lg:gap-x-5 md:border-0 md:pt-0 md:text-sm">
           {NAV.map((n) => (
             <a href={n.href} aria-current={current.startsWith(n.href) ? 'page' : undefined} class={`block whitespace-nowrap py-3 underline-offset-4 hover:underline md:py-0 ${current.startsWith(n.href) ? 'font-medium text-accent-strong' : 'text-body'}`}>{n.label}</a>
           ))}
@@ -116,13 +117,14 @@ const NAV = [
           <div>
             <p class="font-medium text-foreground">照顧費用試算</p>
             <ul class="mt-2 space-y-1">
-              {NAV.slice(4).map((n) => <li><a class="inline-block py-1 underline-offset-4 hover:underline" href={n.href}>{n.label}</a></li>)}
+              {NAV.slice(4, 6).map((n) => <li><a class="inline-block py-1 underline-offset-4 hover:underline" href={n.href}>{n.label}</a></li>)}
             </ul>
           </div>
           <div>
             <p class="font-medium text-foreground">關於本站</p>
             <ul class="mt-2 space-y-1">
               <li><a class="inline-block py-1 underline-offset-4 hover:underline" href="/guides/">長輩福利與照顧指南</a></li>
+              <li><a class="inline-block py-1 underline-offset-4 hover:underline" href="/warm-corner/">溫馨角落</a></li>
               <li><a class="inline-block py-1 underline-offset-4 hover:underline" href="/about/">關於我們</a></li>
               <li><a class="inline-block py-1 underline-offset-4 hover:underline" href="/sources/">資料來源與更新方式</a></li>
               <li><a class="inline-block py-1 underline-offset-4 hover:underline" href="/contact/">聯絡我們與資料回報</a></li>
