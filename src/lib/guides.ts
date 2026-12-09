@@ -8,6 +8,14 @@ export type Guide = { slug: string; title: string; description: string; publishe
 
 export const GUIDES: Guide[] = [
   {
+    slug: 'long-term-care-respite',
+    title: '長照喘息服務怎麼申請？資格、1966 專線與自付費用',
+    description: '照顧爸媽需要有人暫時接手？查長照喘息服務的申請資格、1966 專線、居家與機構選項，以及預約前怎麼確認年度額度和自付費用。',
+    published: '2026-12-09',
+    modified: '2026-12-09',
+    illust: 'family-keirou',
+  },
+  {
     slug: 'senior-card-replacement',
     title: '敬老卡遺失或壞了怎麼辦？通報、補卡與餘額',
     description: '敬老卡找不到或刷不過時，先確認通報與補卡窗口。用雲林、嘉義縣說明補換費用、舊卡和自行儲值金怎麼處理。',
