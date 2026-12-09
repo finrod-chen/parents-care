@@ -115,6 +115,10 @@ export const VerifiedSchema = z
     }).strict().optional(),
     guide: GuideSchema.optional(),
     compare: CompareSchema.optional(),
+    denture_single: z.object({
+      general_twd: z.number().int().positive().optional(),
+      welfare_twd: z.number().int().positive().optional(),
+    }).strict().optional(),
     seo: SeoSchema.optional(),
   })
   .strict();

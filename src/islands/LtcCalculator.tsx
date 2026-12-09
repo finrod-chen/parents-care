@@ -1,20 +1,42 @@
-import { useState } from 'preact/hooks';
-import { calcLtc, twd, type LtcData } from '../lib/ltc';
+import { useEffect, useState } from 'preact/hooks';
+import { calcLtc, type LtcData } from '../lib/ltc';
+import { wholeNumber } from '../lib/costs';
 
 const n = (v: number) => v.toLocaleString('en-US'); // 表格內只放數字，單位寫在表頭
-const num = (v: string): number | null => (v.trim() === '' || Number.isNaN(Number(v)) || Number(v) < 0 ? null : Math.floor(Number(v)));
+const expenses = [
+  { key: 'agency', label: '每月仲介費（元）' },
+  { key: 'insurance', label: '每月保險（元）' },
+  { key: 'living', label: '每月食宿（元）' },
+  { key: 'relief', label: '每月替手費（元）' },
+  { key: 'other', label: '其他每月費用（元）' },
+] as const;
 
 export default function LtcCalculator({ data }: { data: LtcData }) {
   const [level, setLevel] = useState(4);
   const [classId, setClassId] = useState(3);
   const [foreign, setForeign] = useState(false);
   const [wage, setWage] = useState('');
-  const [other, setOther] = useState('');
+  const [monthly, setMonthly] = useState({ agency: '', insurance: '', living: '', relief: '', other: '' });
+  const [oneTime, setOneTime] = useState('');
   const [exempt, setExempt] = useState(false);
+
+  useEffect(() => {
+    function openBudget() {
+      if (location.hash === '#foreign-caregiver-cost') setForeign(true);
+    }
+    openBudget();
+    window.addEventListener('hashchange', openBudget);
+    return () => window.removeEventListener('hashchange', openBudget);
+  }, []);
+
+  const monthlyAmounts = Object.values(monthly).map((value) => value === '' ? 0 : wholeNumber(value));
+  const monthlyValid = monthlyAmounts.every((amount) => amount !== null);
+  const otherMonthly = monthlyAmounts.reduce<number>((total, amount) => total + (amount ?? 0), 0);
+  const firstMonthExtra = oneTime === '' ? 0 : wholeNumber(oneTime);
 
   const base = { level, classId, wage: null, otherMonthly: 0, feeExempt: false };
   const without = calcLtc(data, { ...base, foreignCaregiver: false });
-  const withF = calcLtc(data, { ...base, foreignCaregiver: true, wage: num(wage), otherMonthly: num(other) ?? 0, feeExempt: exempt });
+  const withF = calcLtc(data, { ...base, foreignCaregiver: true, wage: monthlyValid ? wholeNumber(wage) : null, otherMonthly, feeExempt: exempt });
   const th = 'px-2.5 py-3 text-left font-medium sm:px-4';
   const td = 'whitespace-nowrap px-2.5 py-3 sm:px-4';
   const row = 'border-t border-line-subtle';
@@ -42,14 +64,21 @@ export default function LtcCalculator({ data }: { data: LtcData }) {
 
       {foreign && (
         <div class="mt-3 border-t border-line-subtle pt-4">
-          <div class="flex flex-wrap gap-4">
-            <label class="flex flex-col text-sm text-text-secondary">外籍看護月薪（元）
-              <input class="field mt-1 w-40 text-body" type="number" inputMode="numeric" min={0} placeholder="請自行輸入" value={wage} onInput={(e) => setWage((e.target as HTMLInputElement).value)} />
+          <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <label class="flex min-w-0 flex-col gap-1 text-sm">外籍看護月薪（元）
+              <input class="field w-full text-body" type="number" inputMode="numeric" min="0" step="1" placeholder="請自行輸入" value={wage} onInput={(event) => setWage(event.currentTarget.value)} />
             </label>
-            <label class="flex flex-col text-sm text-text-secondary">其他每月費用（元）
-              <input class="field mt-1 w-40 text-body" type="number" inputMode="numeric" min={0} placeholder="例：仲介、保險" value={other} onInput={(e) => setOther((e.target as HTMLInputElement).value)} />
+            {expenses.map(({ key, label }) => (
+              <label key={key} class="flex min-w-0 flex-col gap-1 text-sm">{label}
+                <input class="field w-full text-body" type="number" inputMode="numeric" min="0" step="1" placeholder="選填" value={monthly[key]} onInput={(event) => setMonthly({ ...monthly, [key]: event.currentTarget.value })} />
+              </label>
+            ))}
+            <label class="flex min-w-0 flex-col gap-1 text-sm">一次性費用合計（元）
+              <input class="field w-full text-body" type="number" inputMode="numeric" min="0" step="1" placeholder="例如初次媒合或規費" value={oneTime} onInput={(event) => setOneTime(event.currentTarget.value)} />
             </label>
           </div>
+          <p class="mt-2 text-sm text-text-secondary">依帳單或契約填寫費用；同一筆費用只填一次。未填的選填欄位以 0 元估算。</p>
+          {!monthlyValid && <p role="alert" class="mt-2 text-sm">每月費用請輸入 0 以上整數。</p>}
           <label class="check mt-2 text-body">
             <input type="checkbox" checked={exempt} onChange={(e) => setExempt((e.target as HTMLInputElement).checked)} />
             <span>被看護者或雇主屬於就業安定費免繳身分（低收入戶、中低收入戶、領中低收入老人生活津貼、領身心障礙者生活補助）</span>
@@ -76,10 +105,17 @@ export default function LtcCalculator({ data }: { data: LtcData }) {
                 <>
                   <tr class={row}><th scope="row" class={th}>外籍看護月薪</th><td class={`${td} text-text-muted`}>無</td><td class={td}>{withF.foreign.wage === null ? <span class="text-text-secondary">請輸入月薪</span> : n(withF.foreign.wage)}</td></tr>
                   <tr class={row}><th scope="row" class={th}>就業安定費</th><td class={`${td} text-text-muted`}>無</td><td class={td}>{n(withF.foreign.fee)}{exempt ? '（免繳）' : ''}</td></tr>
-                  <tr class={row}><th scope="row" class={th}>其他每月費用</th><td class={`${td} text-text-muted`}>無</td><td class={td}>{n(withF.foreign.other)}</td></tr>
+                  <tr class={row}><th scope="row" class={th}>仲介、保險、食宿及其他月費</th><td class={`${td} text-text-muted`}>無</td><td class={td}>{n(withF.foreign.other)}</td></tr>
+                  <tr class={row}><th scope="row" class={th}>外籍看護每月小計</th><td class={td}>無</td><td class={td}>{withF.foreign.total === null ? '待輸入費用' : n(withF.foreign.total)}</td></tr>
                 </>
               )}
-              <tr class={`${row} bg-accent-subtle`}><th scope="row" class={`${th} text-accent-strong`}>家庭每月支出（估）</th><td class={`${td} font-medium`}>{n(without.copay)}</td>{foreign && <td class={`${td} font-medium`}>{withF.familyTotal === null ? <span class="font-normal text-text-secondary">輸入月薪後計算</span> : n(withF.familyTotal)}</td>}</tr>
+              <tr class={`${row} bg-accent-subtle`}><th scope="row" class={`${th} text-accent-strong`}>家庭每月支出（估）</th><td class={`${td} font-medium`}>{n(without.copay)}</td>{foreign && <td class={`${td} font-medium`}>{withF.familyTotal === null ? <span class="font-normal text-text-secondary">請檢查月薪與月費</span> : n(withF.familyTotal)}</td>}</tr>
+              {foreign && (
+                <>
+                  <tr class={row}><th scope="row" class={th}>一次性費用</th><td class={td}>無</td><td class={td}>{firstMonthExtra === null ? '請輸入整數' : n(firstMonthExtra)}</td></tr>
+                  <tr class={row}><th scope="row" class={th}>家庭首月預算（估）</th><td class={td}>{n(without.copay)}</td><td class={td}>{withF.familyTotal === null || firstMonthExtra === null ? '待輸入費用' : n(withF.familyTotal + firstMonthExtra)}</td></tr>
+                </>
+              )}
             </tbody>
           </table>
         </div>

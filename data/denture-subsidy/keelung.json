@@ -91,5 +91,9 @@
   "compare": {
     "general_full_twd": 40000,
     "welfare_full_twd": 44000
+  },
+  "denture_single": {
+    "general_twd": 20000,
+    "welfare_twd": 22000
   }
 }
