@@ -22,7 +22,7 @@ const path = `/guides/${slug}/`;
 const crumbs: Crumb[] = [{ name: '首頁', path: '/' }, { name: '指南', path: '/guides/' }, { name: g.title, path }];
 const others = GUIDES.filter((x) => x.slug !== slug);
 const link = 'text-accent-strong underline underline-offset-2';
-const ld = [breadcrumbLd(crumbs), guideArticleLd({ title: g.title, path, description: g.description, published: g.published, modified: g.modified })];
+const ld: unknown[] = [breadcrumbLd(crumbs), guideArticleLd({ title: g.title, path, description: g.description, published: g.published, modified: g.modified })];
 if (faq.length) ld.push(faqLd(faq));
 ---
 <Base title={withSite(g.title)} description={g.description} path={path} jsonLd={ld}>

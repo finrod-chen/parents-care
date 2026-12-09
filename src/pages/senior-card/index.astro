@@ -1,7 +1,30 @@
 ---
 import TopicOverviewPage from '../../components/TopicOverviewPage.astro';
+import SeniorCardLookup from '../../islands/SeniorCardLookup';
+import { countyName } from '../../lib/counties';
+import { byTopic } from '../../lib/data';
+
+const rows = byTopic('senior-card').map((entry) => ({
+  slug: entry.county,
+  name: countyName(entry.county),
+  items: entry.status === 'verified'
+    ? entry.items.map(({ name, amount, restrictions }) => ({ name, amount, restrictions: restrictions ?? null }))
+    : [],
+  source: entry.status === 'verified' ? entry.source_url : null,
+}));
 ---
 <TopicOverviewPage topic="senior-card">
-  <p class="mt-6">準備陪爸媽搭車？<a class="text-accent-strong underline underline-offset-2" href="/guides/senior-card-first-ride/">出門前確認敬老卡的路線、點數與儲值方式</a>。</p>
-  <p class="mt-2">卡片找不到或刷不過？<a class="text-accent-strong underline underline-offset-2" href="/guides/senior-card-replacement/">查通報和補換卡流程</a>。</p>
+  <nav aria-label="敬老卡申請與使用捷徑" class="mt-6">
+    <ul class="flex flex-wrap gap-x-5 gap-y-3">
+      <li><a class="text-accent-strong underline underline-offset-2" href="#table-h">查各縣市敬老卡申請方式</a></li>
+      <li><a class="text-accent-strong underline underline-offset-2" href="/guides/senior-card-first-ride/">敬老卡點數怎麼用</a></li>
+      <li><a class="text-accent-strong underline underline-offset-2" href="/guides/senior-card-replacement/">敬老卡遺失與補卡</a></li>
+    </ul>
+  </nav>
+  <section aria-labelledby="lookup-h" class="mt-6 rounded-xl border border-line bg-surface p-4 sm:p-6">
+    <h2 id="lookup-h" class="text-xl font-semibold">敬老卡使用範圍快查</h2>
+    <p class="mt-1">選長輩的戶籍縣市，查看點數、搭車優惠和使用限制。</p>
+    <SeniorCardLookup client:visible rows={rows} />
+    <noscript><p><a class="text-accent-strong underline underline-offset-2" href="#table-h">查看各縣市敬老卡比較表</a></p></noscript>
+  </section>
 </TopicOverviewPage>

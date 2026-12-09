@@ -24,7 +24,7 @@ export const TOPICS = [
   {
     slug: 'senior-card',
     title: '敬老卡／愛心卡優惠',
-    overviewTitle: '敬老卡／愛心卡優惠各縣市比較',
+    overviewTitle: '敬老卡怎麼申請？22 縣市點數、搭車優惠與資格',
     intro: '各縣市敬老卡、愛心卡的資格、點數或乘車優惠，以及申請方式。',
     amountLabel: '福利內容',
     showDeadline: false,

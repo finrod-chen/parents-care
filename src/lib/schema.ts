@@ -106,6 +106,13 @@ export const VerifiedSchema = z
     source_type: z.enum(['official', 'media']).optional(),
     /** 給讀者看的重要提醒（短句）；notes 為內部查證紀錄，不會顯示在頁面上 */
     public_notes: z.array(z.string().trim().min(1)).optional(),
+    policy_update: z.object({
+      heading: z.string().trim().min(1),
+      summary: z.string().trim().min(1),
+      summary_source: httpUrl,
+      items: z.array(z.string().trim().min(1)).min(1),
+      items_source: httpUrl,
+    }).strict().optional(),
     guide: GuideSchema.optional(),
     compare: CompareSchema.optional(),
     seo: SeoSchema.optional(),
