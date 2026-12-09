@@ -1,0 +1,44 @@
+---
+import { GUIDES, GUIDE_CATEGORIES } from '../lib/guides';
+
+interface Props {
+  labelledBy: string;
+  details?: boolean;
+}
+
+const { labelledBy, details = false } = Astro.props;
+const groups = Object.entries(GUIDE_CATEGORIES).map(([category, label]) => ({
+  label,
+  guides: GUIDES.filter((guide) => guide.category === category),
+})).filter(({ guides }) => guides.length > 0);
+---
+<div class="overflow-hidden rounded-xl border border-line bg-surface">
+  <table aria-labelledby={labelledBy} class="w-full text-left">
+    <thead class="border-b border-line bg-surface-muted text-sm text-text-secondary">
+      <tr>
+        <th scope="col" class="w-24 px-3 py-2 font-medium sm:w-36 sm:px-4">分類</th>
+        <th scope="col" class="px-3 py-2 font-medium sm:px-4">指南</th>
+      </tr>
+    </thead>
+    {groups.map(({ label, guides }) => (
+      <tbody class="border-b border-line last:border-b-0">
+        {guides.map((guide, index) => (
+          <tr>
+            {index === 0 && (
+              <th scope="rowgroup" rowspan={guides.length} class="bg-surface-muted px-3 py-3 align-top font-semibold sm:px-4">{label}</th>
+            )}
+            <td class:list={['px-3 py-3 sm:px-4', { 'border-b border-line-subtle': index < guides.length - 1 }]}>
+              <a class="font-medium text-accent-strong underline underline-offset-2" href={`/guides/${guide.slug}/`}>{guide.title}</a>
+              {details && (
+                <>
+                  <p class="mt-1 max-w-[40em] text-sm">{guide.description}</p>
+                  <p class="mt-1 text-sm text-text-secondary">最後查證 <time datetime={guide.modified}>{guide.modified}</time></p>
+                </>
+              )}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    ))}
+  </table>
+</div>

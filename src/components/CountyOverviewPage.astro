@@ -8,7 +8,7 @@ import VerifiedBadge from './VerifiedBadge.astro';
 import Illust from './Illust.astro';
 import { byCounty } from '../lib/data';
 import { NEIGHBORS, countyName, type CountySlug } from '../lib/counties';
-import { topicOf } from '../lib/topics';
+import { TOPICS, topicOf } from '../lib/topics';
 import { articleLd, breadcrumbLd, faqLd, withSite, type Crumb } from '../lib/seo';
 import type { Faq as FaqItem } from '../lib/schema';
 
@@ -52,30 +52,42 @@ const link = 'text-accent-strong underline underline-offset-2';
     <Illust id="grandparents-smile" width={170} priority />
   </section>
 
-  <nav aria-label="本頁內容" class="mt-6 text-sm">
-    <ul class="flex flex-wrap gap-x-4 gap-y-1">
-      {entries.map((e) => <li><a class={link} href={`#${e.topic}`}>{topicOf(e.topic).title}</a></li>)}
-      <li><a class={link} href="#tools">每月津貼與長照試算</a></li>
-    </ul>
+  <div class="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+    <a class={link} href="/welfare-map/">回福利地圖選其他縣市</a>
+    <a class={link} href="#tools">每月津貼與長照試算</a>
+  </div>
+
+  <nav aria-label={`${name}福利項目`} data-county-tabs class="mt-5 grid grid-cols-3 gap-1 rounded-xl border border-line bg-surface-muted p-1">
+    {TOPICS.map((topic) => (
+      <a
+        id={`${topic.slug}-tab`}
+        href={`#${topic.slug}`}
+        class="flex min-h-11 items-center justify-center rounded-lg px-1 py-2 text-center font-medium text-accent-strong underline-offset-2 hover:underline aria-selected:bg-surface aria-selected:shadow-sm aria-selected:underline"
+      >{topic.slug === 'senior-card' ? '敬老卡' : topic.slug === 'denture-subsidy' ? '假牙補助' : topic.title}</a>
+    ))}
   </nav>
 
-  {entries.map((e) => {
-    const t = topicOf(e.topic);
+  {TOPICS.map((t) => {
+    const e = entries.find((entry) => entry.topic === t.slug);
     return (
-      <section id={e.topic} aria-labelledby={`${e.topic}-h`} class="mt-10 scroll-mt-4">
-        <h2 id={`${e.topic}-h`} class="mb-2 text-xl font-semibold">{name}{t.title}</h2>
-        <p class="max-w-[40em]">{e.summary}</p>
-        <ul class="mt-3 max-w-[40em] space-y-3">
-          {e.items.map((it) => (
-            <li class="rounded-xl border border-line bg-surface p-4">
-              <p class="font-medium">{it.name} <DeadlineBadge date={it.deadline_date} /></p>
-              {it.amount && <p class="mt-1"><span class="text-text-secondary">{t.amountLabel}：</span>{it.amount}</p>}
-              {it.eligibility && <p class="mt-1"><span class="text-text-secondary">對象：</span>{it.eligibility}</p>}
-              {it.how_to_apply && <p class="mt-1"><span class="text-text-secondary">怎麼申請：</span>{it.how_to_apply}</p>}
-            </li>
-          ))}
-        </ul>
-        <p class="mt-3"><a class={link} href={`/${e.topic}/${county}/`}>{name}{t.title}完整說明、常見問題與官方來源</a></p>
+      <section id={t.slug} aria-labelledby={`${t.slug}-h`} class="mt-6 scroll-mt-4">
+        <h2 id={`${t.slug}-h`} class="mb-2 text-xl font-semibold">{name}{t.title}</h2>
+        {e ? (
+          <>
+            <p class="max-w-[40em]">{e.summary}</p>
+            <ul class="mt-3 max-w-[40em] space-y-3">
+              {e.items.map((it) => (
+                <li class="rounded-xl border border-line bg-surface p-4">
+                  <p class="font-medium">{it.name} <DeadlineBadge date={it.deadline_date} /></p>
+                  {it.amount && <p class="mt-1"><span class="text-text-secondary">{t.amountLabel}：</span>{it.amount}</p>}
+                  {it.eligibility && <p class="mt-1"><span class="text-text-secondary">對象：</span>{it.eligibility}</p>}
+                  {it.how_to_apply && <p class="mt-1"><span class="text-text-secondary">怎麼申請：</span>{it.how_to_apply}</p>}
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : <p>這項福利的縣市資料仍待查證。</p>}
+        <p class="mt-3"><a class={link} href={`/${t.slug}/${county}/`}>{name}{t.title}完整說明與來源</a></p>
       </section>
     );
   })}
@@ -108,3 +120,67 @@ const link = 'text-accent-strong underline underline-offset-2';
 
   <VerifiedBadge verifiedAt={latest} sources={sources} />
 </Base>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-county-tabs]');
+  if (nav) {
+    const pairs = Array.from(nav.querySelectorAll<HTMLAnchorElement>('a')).flatMap((tab) => {
+      const panel = document.getElementById(tab.hash.slice(1));
+      return panel ? [{ tab, panel }] : [];
+    });
+
+    if (pairs.length > 0) {
+      nav.setAttribute('role', 'tablist');
+      for (const { tab, panel } of pairs) {
+        tab.setAttribute('role', 'tab');
+        tab.setAttribute('aria-controls', panel.id);
+        panel.setAttribute('role', 'tabpanel');
+        panel.setAttribute('aria-labelledby', tab.id);
+        panel.tabIndex = 0;
+      }
+
+      function select(index: number, focus = false) {
+        pairs.forEach(({ tab, panel }, i) => {
+          tab.setAttribute('aria-selected', String(i === index));
+          tab.tabIndex = i === index ? 0 : -1;
+          panel.hidden = i !== index;
+        });
+        if (focus) {
+          const { tab } = pairs[index]!;
+          tab.focus();
+          if (location.hash !== tab.hash) history.pushState(null, '', tab.hash);
+        }
+      }
+
+      function selectFromHash() {
+        const index = pairs.findIndex(({ tab }) => tab.hash === location.hash);
+        if (index >= 0 || !location.hash) select(Math.max(index, 0));
+      }
+
+      select(0);
+      selectFromHash();
+      window.addEventListener('hashchange', selectFromHash);
+      window.addEventListener('popstate', selectFromHash);
+
+      pairs.forEach(({ tab }, index) => {
+        tab.addEventListener('click', (event) => {
+          if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          event.preventDefault();
+          select(index, true);
+        });
+        tab.addEventListener('keydown', (event) => {
+          const next = {
+            ArrowLeft: (index + pairs.length - 1) % pairs.length,
+            ArrowRight: (index + 1) % pairs.length,
+            Home: 0,
+            End: pairs.length - 1,
+            ' ': index,
+          }[event.key];
+          if (next === undefined) return;
+          event.preventDefault();
+          select(next, true);
+        });
+      });
+    }
+  }
+</script>
