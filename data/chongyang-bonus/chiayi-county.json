@@ -78,5 +78,15 @@
     "https://www.gov.tw/News_Content_37_908085",
     "https://eservice.cyhg.gov.tw/eservice/apply_mode_directions2?itemId=73",
     "http://law.cyhg.gov.tw/LawContent.aspx?id=FL025624"
-  ]
+  ],
+  "guide": {
+    "intro": [
+      "嘉義縣長輩可登記本人帳戶領取重陽禮金，指定後可沿用於往後年度。可在公告期間向戶籍地公所、村里辦公室或透過嘉義縣一站式便民服務申請。",
+      "現金由村里相關人員協助到府或定點發放，官方要點原則上自重陽節前一週開始，全部發放以一個月為限。百歲長輩由縣長或指定代表慰問。"
+    ],
+    "steps": [
+      "去年已指定帳戶者，先查本人帳戶入帳紀錄。",
+      "想改匯款或未收到現金時，聯絡戶籍地鄉鎮市公所或村里辦公室確認當年期程。"
+    ]
+  }
 }

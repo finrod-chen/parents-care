@@ -65,5 +65,15 @@
     "https://society.hccg.gov.tw/ch/home.jsp?dataserno=201101260751&id=192&mcustomize=qanda_view.jsp&mserno=201603090007&parentpath=0%2C5%2C43&t=QandA&toolsflag=Y",
     "https://www.hccg.gov.tw/hccg/app/data/view?module=isfocusnews&id=30210&serno=649fef68-e7b4-4ec7-905a-3060d6a02a30",
     "https://society.hccg.gov.tw/ch/home.jsp?id=192&parentpath=0,5,43&mcustomize=qanda_view.jsp&toolsflag=Y&dataserno=201101260752&t=QandA&mserno=201603090007"
-  ]
+  ],
+  "guide": {
+    "intro": [
+      "新竹市一般重陽禮金依戶政名冊造冊。已提供郵局或新竹市農會帳戶，或領安老津貼、老農津貼的長輩，可先查轉帳紀錄。未提供帳戶者由里幹事送達。",
+      "市府社會處常見問答以當年度最後一個上班日為一般禮金領取期限。115 年的領取安排與百歲人瑞致贈行程，可向戶籍地區公所確認。"
+    ],
+    "steps": [
+      "先查長輩的郵局、新竹市農會或平時領津貼的帳戶。",
+      "未提供帳戶或未收到時，向戶籍地的里幹事或區公所查發放紀錄。"
+    ]
+  }
 }
