@@ -10,7 +10,7 @@ export const GUIDES: Guide[] = [
   {
     slug: 'long-term-care-respite',
     title: '長照喘息服務怎麼申請？資格、1966 專線與自付費用',
-    description: '照顧爸媽需要有人暫時接手？查長照喘息服務的申請資格、1966 專線、居家與機構選項，以及預約前怎麼確認年度額度和自付費用。',
+    description: '查長照喘息服務申請資格、1966 專線、各等級年度額度與部分負擔。附居家喘息 2 小時的一般戶及其他身分別自付範例。',
     published: '2026-12-09',
     modified: '2026-12-09',
     illust: 'family-keirou',

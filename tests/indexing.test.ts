@@ -18,14 +18,14 @@ describe('薄內容頁面的索引規則', () => {
     for (const p of ['senior-card/yunlin', 'senior-card/taoyuan', 'senior-card/tainan', 'senior-card/miaoli', 'chongyang-bonus/miaoli', 'chongyang-bonus/tainan', 'chongyang-bonus/penghu'])
       expect(excluded.has(`${SITE_URL}/${p}/`), p).toBe(false);
   });
-  it('有獨立申辦說明的澎湖與嘉義縣敬老卡頁可索引，缺少說明的頁面仍排除', () => {
-    for (const county of ['penghu', 'chiayi-county']) {
-      expect(excluded.has(`${SITE_URL}/senior-card/${county}/`)).toBe(false);
+  it('重陽禮金、敬老卡及假牙補助各有 22 個可索引的縣市導覽', () => {
+    for (const topic of ['chongyang-bonus', 'senior-card', 'denture-subsidy']) {
+      const entries = all().filter((e) => e.topic === topic && hasLocalContent(e));
+      expect(entries, topic).toHaveLength(22);
+      for (const { county } of entries) {
+        expect(excluded.has(`${SITE_URL}/${topic}/${county}/`)).toBe(false);
+      }
     }
-    expect(excluded.has(`${SITE_URL}/senior-card/lienchiang/`)).toBe(true);
-  });
-  it('假牙 22 縣市都有在地導覽', () => {
-    expect(all().filter((e) => e.topic === 'denture-subsidy' && hasLocalContent(e))).toHaveLength(22);
   });
   it('總覽頁與關於、資料來源頁不在 noindex 清單', () => {
     for (const p of ['/denture-subsidy/', '/chongyang-bonus/', '/senior-card/', '/about/', '/sources/', '/county/taipei/'])
