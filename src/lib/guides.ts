@@ -8,6 +8,14 @@ export type Guide = { slug: string; title: string; description: string; publishe
 
 export const GUIDES: Guide[] = [
   {
+    slug: 'hospital-discharge-long-term-care',
+    title: '爸媽出院後怎麼接長照？出院前到返家後的準備',
+    description: '出院前先向病房詢問出院準備服務，確認是否可轉介長照。整理返家照顧需求、1966 聯絡方式、評估前要準備的資訊與服務到位前的安排。',
+    published: '2026-12-09',
+    modified: '2026-12-09',
+    illust: 'worried-daughter',
+  },
+  {
     slug: 'long-term-care-respite',
     title: '長照喘息服務怎麼申請？資格、1966 專線與自付費用',
     description: '查長照喘息服務申請資格、1966 專線、各等級年度額度與部分負擔。附居家喘息 2 小時的一般戶及其他身分別自付範例。',
