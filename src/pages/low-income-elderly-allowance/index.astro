@@ -14,7 +14,7 @@ const d = national().allowance;
 const path = '/low-income-elderly-allowance/';
 const crumbs: Crumb[] = [{ name: '首頁', path: '/' }, { name: '中低收入老人生活津貼資格檢核', path }];
 const t = (n: number) => `${n.toLocaleString('en-US')} 元`;
-const answer = `中低收入老人生活津貼現行每月 ${t(d.amounts.tier1_twd)}（家庭每人每月平均收入未達最低生活費 ${d.income.tier1_below_multiple} 倍）或 ${t(d.amounts.tier2_twd)}（${d.income.tier1_below_multiple} 倍以上、不超過 ${d.income.max_multiple_of_min_living} 倍），另加發 ${t(d.amounts.bonus_twd)}（${d.amounts.bonus_period}）；須年滿 ${d.age_min} 歲，且收入、存款與不動產符合標準。`;
+const answer = `中低收入老人生活津貼已查證的基本金額為每月 ${t(d.amounts.tier1_twd)}（家庭每人每月平均收入未達最低生活費 ${d.income.tier1_below_multiple} 倍）或 ${t(d.amounts.tier2_twd)}（${d.income.tier1_below_multiple} 倍以上、不超過 ${d.income.max_multiple_of_min_living} 倍）；須年滿 ${d.age_min} 歲，且收入、存款與不動產符合標準。`;
 const title = withSite('中低收入老人生活津貼資格檢核（2026）');
 const description = `${answer}輸入縣市、收入與存款即可初步檢核，資料附官方來源，最後查證 ${d.verified_at}。`;
 const counties = COUNTIES.map((c) => ({ slug: c.slug, name: c.name }));
@@ -25,6 +25,10 @@ const counties = COUNTIES.map((c) => ({ slug: c.slug, name: c.name }));
     <div>
       <h1 class="text-2xl font-semibold sm:text-3xl">中低收入老人生活津貼資格檢核</h1>
       <p class="mt-3 text-lg">{answer}</p>
+      <dl class="mt-3 space-y-2">
+        <div><dt class="font-semibold">加發期間</dt><dd>{d.amounts.bonus_period}，每月加發 {t(d.amounts.bonus_twd)}。</dd></div>
+        <div><dt class="font-semibold">調升新制狀態</dt><dd>{d.amounts.planned_status}。</dd></div>
+      </dl>
     </div>
     <Illust id="grandma-smile" width={130} priority />
   </section>
@@ -42,14 +46,14 @@ const counties = COUNTIES.map((c) => ({ slug: c.slug, name: c.name }));
     <div class="overflow-hidden rounded-xl border border-line bg-surface"><div class="overflow-x-auto overscroll-x-contain">
       <table class="tabular w-full min-w-[24rem] border-collapse text-left text-sm">
         <caption class="sr-only">中低收入老人生活津貼金額</caption>
-        <thead><tr class="border-b border-line bg-surface-muted text-text-secondary"><th scope="col" class="px-4 py-3 font-medium">條件（家庭每人每月平均收入）</th><th scope="col" class="px-4 py-3 font-medium">現行</th><th scope="col" class="px-4 py-3 font-medium">含加發 {t(d.amounts.bonus_twd)}</th></tr></thead>
+        <thead><tr class="border-b border-line bg-surface-muted text-text-secondary"><th scope="col" class="px-4 py-3 font-medium">條件（家庭每人每月平均收入）</th><th scope="col" class="px-4 py-3 font-medium">基本金額</th><th scope="col" class="px-4 py-3 font-medium">加發期間合計</th></tr></thead>
         <tbody>
           <tr class="border-t border-line-subtle first:border-t-0"><th scope="row" class="px-4 py-3 text-left font-medium">未達最低生活費 {d.income.tier1_below_multiple} 倍</th><td class="whitespace-nowrap px-4 py-3">{t(d.amounts.tier1_twd)}</td><td class="whitespace-nowrap px-4 py-3">{t(d.amounts.tier1_twd + d.amounts.bonus_twd)}</td></tr>
           <tr class="border-t border-line-subtle first:border-t-0"><th scope="row" class="px-4 py-3 text-left font-medium">{d.income.tier1_below_multiple} 倍以上、未超過 {d.income.max_multiple_of_min_living} 倍</th><td class="whitespace-nowrap px-4 py-3">{t(d.amounts.tier2_twd)}</td><td class="whitespace-nowrap px-4 py-3">{t(d.amounts.tier2_twd + d.amounts.bonus_twd)}</td></tr>
         </tbody>
       </table>
     </div></div>
-    <p class="mt-2 text-sm text-text-secondary">加發期間：{d.amounts.bonus_period}。衛福部規劃調增到 {t(d.amounts.planned_tier2_twd)}–{t(d.amounts.planned_tier1_twd)}：{d.amounts.planned_status}。兩個收入級距都還要「未超過臺灣地區平均每人每月消費支出{d.income.consumption_year ? `（${d.income.consumption_year}，${t(d.income.consumption_per_capita_monthly_twd)}）` : ''}的 {d.income.consumption_multiple} 倍」（{t(d.income.consumption_per_capita_monthly_twd * d.income.consumption_multiple)}）。</p>
+    <p class="mt-2 text-sm text-text-secondary">衛福部 3 月規劃調升至 {t(d.amounts.planned_tier2_twd)}–{t(d.amounts.planned_tier1_twd)}。兩個收入級距都還要「未超過臺灣地區平均每人每月消費支出{d.income.consumption_year ? `（${d.income.consumption_year}，${t(d.income.consumption_per_capita_monthly_twd)}）` : ''}的 {d.income.consumption_multiple} 倍」（{t(d.income.consumption_per_capita_monthly_twd * d.income.consumption_multiple)}）。</p>
   </section>
 
   <section aria-labelledby="mlc-h" class="mt-10">

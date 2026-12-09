@@ -17,7 +17,11 @@ const monthly = (e: E): number | null => {
 };
 const quarter = (e: E): number | null => { const m = amountText(e).match(/每季\s*([\d,]+)\s*點/); return m ? Number(m[1]!.replace(/,/g, '')) : null; };
 const link = (e: E) => (hasLocalContent(e) ? `/senior-card/${e.county}/` : null);
-const points = entries.map((e) => ({ e, m: monthly(e) ?? (quarter(e) ? Math.round(quarter(e)! / 3) : null), q: quarter(e) })).filter((x) => x.m !== null).sort((a, b) => (a.m! - b.m!) || a.e.county.localeCompare(b.e.county));
+const points = entries.flatMap((e) => {
+  const q = quarter(e);
+  const m = monthly(e) ?? (q === null ? null : Math.round(q / 3));
+  return m === null ? [] : [{ e, m, q }];
+}).sort((a, b) => (a.m - b.m) || a.e.county.localeCompare(b.e.county));
 const pointSet = new Set(points.map((p) => p.e.county));
 const others = entries.filter((e) => !pointSet.has(e.county));
 const sources = [{ label: '各縣市敬老卡、愛心卡公告（出處逐縣市列於各縣市頁）', url: '/senior-card/' }];
@@ -29,7 +33,7 @@ const faq = [
 ---
 <GuidePage
   slug="senior-card-compare"
-  lead={`敬老卡不是全國統一的制度：有的縣市每月補助點數，有的直接讓公車免費或半價。在 ${entries.length} 個縣市中，本站查到 ${points.length} 個採點數制，每月約 ${points[0]!.m} 到 ${points[points.length - 1]!.m!.toLocaleString('en-US')} 點；其餘 ${others.length} 個縣市是公車免費、半價、縣民優惠或需自行儲值。`}
+  lead={`敬老卡不是全國統一的制度：有的縣市每月補助點數，有的直接讓公車免費或半價。在 ${entries.length} 個縣市中，本站查到 ${points.length} 個採點數制，每月約 ${points[0]!.m} 到 ${points[points.length - 1]!.m.toLocaleString('en-US')} 點；其餘 ${others.length} 個縣市是公車免費、半價、縣民優惠或需自行儲值。`}
   sources={sources}
   faq={faq}
   related={[
@@ -52,7 +56,7 @@ const faq = [
       {points.map(({ e, m, q }) => (
         <tr>
           <td>{link(e) ? <a href={link(e)!}>{countyName(e.county)}</a> : countyName(e.county)}</td>
-          <td>{m!.toLocaleString('en-US')} 點{q ? '（每季發放，換算每月）' : ''}</td>
+          <td>{m.toLocaleString('en-US')} 點{q ? '（每季發放，換算每月）' : ''}</td>
           <td>{q ? `每季 ${q.toLocaleString('en-US')} 點` : '每月發放'}</td>
         </tr>
       ))}

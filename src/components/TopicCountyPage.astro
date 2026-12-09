@@ -38,6 +38,7 @@ const jsonLd = [
 const host = (u: string) => new URL(u).hostname.replace(/^www\./, '');
 const deadlines = verified ? entry.items.map((i) => i.deadline_date) : [];
 const closedAll = allClosed(deadlines);
+const policy = verified ? entry.policy_update : undefined;
 const guide = verified ? entry.guide : undefined;
 const compareRows: CompareRow[] = byTopic(entry.topic).flatMap((e) =>
   e.status === 'verified' && e.compare ? [{ county: e.county, compare: e.compare }] : [],
@@ -56,8 +57,21 @@ const sources = verified
     <div>
       <h1 class="text-2xl font-semibold sm:text-3xl">{h1}</h1>
       {verified && <p class="mt-3 text-lg">{entry.summary}</p>}
+      {policy && (
+        <section aria-labelledby="policy-update-h" class="mt-4 border-t border-line pt-3">
+          <h2 id="policy-update-h" class="font-semibold">{policy.heading}</h2>
+          <p class="mt-1">
+            {policy.summary}
+            <a class="text-accent-strong underline underline-offset-2" href={policy.summary_source}>市府換卡澄清</a>
+          </p>
+          <ul class="mt-2 list-disc pl-5">
+            {policy.items.map((item) => <li>{item}</li>)}
+          </ul>
+          <a class="text-sm text-accent-strong underline underline-offset-2" href={policy.items_source}>市府五項用途公告</a>
+        </section>
+      )}
     </div>
-    <Illust id={verified ? TOPIC_ILLUST[entry.topic]! : 'grandma-smile'} width={150} priority />
+    <Illust id={verified ? TOPIC_ILLUST[entry.topic]! : 'grandma-smile'} width={150} priority class={policy ? 'hidden sm:block' : ''} />
   </section>
 
   {verified ? (

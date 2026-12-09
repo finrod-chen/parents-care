@@ -57,8 +57,8 @@ export const GUIDES: Guide[] = [
   },
   {
     slug: 'long-term-care-application',
-    title: '爸媽需要長照：申請流程與等級核定怎麼走',
-    description: '誰能申請長照 2.0、向哪裡申請、評估後怎麼核定等級與額度，以及核定之後的照顧計畫與複評。依《長期照顧服務申請及給付辦法》整理。',
+    title: '長照怎麼申請？1966 專線、資格與評估流程',
+    description: '第一次申請長照可撥 1966 或聯絡照管中心。查長照申請資格、評估要準備什麼，以及等級核定後怎麼安排照顧服務。',
     published: '2026-12-04',
     modified: '2026-12-04',
     illust: 'worried-daughter',
