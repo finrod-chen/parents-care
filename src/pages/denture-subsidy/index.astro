@@ -1,7 +1,31 @@
 ---
 import TopicOverviewPage from '../../components/TopicOverviewPage.astro';
+import Illust from '../../components/Illust.astro';
+import DentureCalculator from '../../islands/DentureCalculator';
+import { byTopic, isVerified } from '../../lib/data';
+import { countyName } from '../../lib/counties';
+
+const counties = byTopic('denture-subsidy').filter(isVerified).map((entry) => ({
+  slug: entry.county,
+  name: countyName(entry.county),
+  year: entry.year,
+  general: { full: entry.compare?.general_full_twd ?? null, single: entry.denture_single?.general_twd ?? null },
+  welfare: { full: entry.compare?.welfare_full_twd ?? null, single: entry.denture_single?.welfare_twd ?? null },
+}));
 ---
 <TopicOverviewPage topic="denture-subsidy">
   <p class="mt-6">還沒裝假牙？<a class="text-accent-strong underline underline-offset-2" href="/guides/denture-subsidy-before-you-apply/">查假牙補助要先申請還是先做</a>。</p>
   <p class="mt-2">已拿到牙科報價？<a class="text-accent-strong underline underline-offset-2" href="/guides/denture-subsidy-quote/">對照假牙補助上限與估價單</a>。</p>
+  <section id="denture-cost" aria-labelledby="denture-cost-h" class="mt-6 scroll-mt-6 rounded-xl border border-line bg-surface p-4 sm:p-6">
+    <div class="flex items-center gap-4">
+      <Illust id="denture" width={76} />
+      <div>
+        <h2 id="denture-cost-h" class="text-xl font-semibold">老人假牙補助自付差額試算</h2>
+        <p class="mt-1 text-sm">用活動假牙報價及補助金額，估算自己要付多少。</p>
+      </div>
+    </div>
+    <DentureCalculator client:visible counties={counties} />
+    <p class="mt-3 text-sm">金額依所列年度的公告。申請前先向承辦單位確認資格、受理期限、預算與是否要事前核准。若本站未收錄所選方案上限，可在取得核定額後輸入試算。</p>
+    <noscript><p class="mt-2 text-sm">啟用 JavaScript 可進行試算，或查看下方縣市比較表。</p></noscript>
+  </section>
 </TopicOverviewPage>

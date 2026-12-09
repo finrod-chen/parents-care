@@ -34,8 +34,14 @@ const sources = d.sources;
 
   <p class="mt-6">還沒做長照評估？<a class="text-accent-strong underline underline-offset-2" href="/guides/long-term-care-application/">查長照申請、1966 專線與評估流程</a>。</p>
 
-  <section aria-labelledby="calc-h" class="mt-6 rounded-xl border border-line bg-surface p-4 sm:p-6">
-    <h2 id="calc-h" class="text-xl font-semibold">試算</h2>
+  <section id="foreign-caregiver-cost" aria-labelledby="calc-h" class="mt-6 scroll-mt-6 rounded-xl border border-line bg-surface p-4 sm:p-6">
+    <div class="flex items-center gap-4">
+      <Illust id="family-keirou" width={76} />
+      <div>
+        <h2 id="calc-h" class="text-xl font-semibold">外籍看護月支出與長照自付額比較</h2>
+        <p class="mt-1 text-sm">比較長照自付額、看護每月費用與首月預算。</p>
+      </div>
+    </div>
     <LtcCalculator client:visible data={{ care_levels: d.care_levels, copay_classes: d.copay_classes, foreign_caregiver: d.foreign_caregiver, employment_stability_fee: d.employment_stability_fee }} />
     <noscript><p class="mt-2 text-sm">試算需要啟用 JavaScript；也可直接查看下方的額度表與部分負擔比率。</p></noscript>
   </section>

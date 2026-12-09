@@ -69,12 +69,20 @@ for (const e of all()) (availability[e.topic] ??= {})[e.county] = e.status;
     <h2 id="tools-h" class="flex items-center gap-2.5 mb-3 text-xl font-semibold"><HeadingIcon name="calculator" /><span>照顧費用試算</span></h2>
     <ul class="grid gap-3 sm:grid-cols-2">
       <li class="rounded-xl border border-line bg-surface p-4">
-        <a class="inline-flex items-center gap-2 font-medium text-accent-strong underline underline-offset-2" href="/long-term-care/"><HeadingIcon name="calculator" size="small" /><span>長照給付與外籍看護費用試算</span></a>
-        <p class="mt-1 text-sm">輸入失能等級與身分別，算出長照額度、部分負擔，並和聘僱外籍看護比較。</p>
+        <a class="inline-flex items-center gap-2 font-medium text-accent-strong underline underline-offset-2" href="/long-term-care/#foreign-caregiver-cost"><HeadingIcon name="calculator" size="small" /><span>外籍看護月支出與長照自付額</span></a>
+        <p class="mt-1 text-sm">估算看護月費、一次性費用和首月支出，並與長照部分負擔比較。</p>
       </li>
       <li class="rounded-xl border border-line bg-surface p-4">
         <a class="inline-flex items-center gap-2 font-medium text-accent-strong underline underline-offset-2" href="/low-income-elderly-allowance/"><HeadingIcon name="wallet" size="small" /><span>中低收入老人生活津貼資格檢核</span></a>
         <p class="mt-1 text-sm">輸入縣市、收入與存款，初步檢核能不能領、每月約多少。</p>
+      </li>
+      <li class="rounded-xl border border-line bg-surface p-4">
+        <a class="inline-flex items-center gap-2 font-medium text-accent-strong underline underline-offset-2" href="/denture-subsidy/#denture-cost"><HeadingIcon name="tooth" size="small" /><span>假牙補助自付差額</span></a>
+        <p class="mt-1 text-sm">輸入診所報價與核定補助，算出預估自付差額。</p>
+      </li>
+      <li class="rounded-xl border border-line bg-surface p-4">
+        <a class="inline-flex items-center gap-2 font-medium text-accent-strong underline underline-offset-2" href="/guides/long-term-care-respite/#respite-cost"><HeadingIcon name="heart" size="small" /><span>長照喘息費用試算</span></a>
+        <p class="mt-1 text-sm">估算居家喘息每次與每月自付，以及年度額度可用組數。</p>
       </li>
     </ul>
   </section>
