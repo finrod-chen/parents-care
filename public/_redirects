@@ -1,2 +1,10 @@
 # /sitemap.xml 是常見的預設位置，轉到 @astrojs/sitemap 實際輸出的索引檔
 /sitemap.xml /sitemap-index.xml 301
+
+# 照顧者短文 6 篇已合併為 /guides/caregiver-support/（2026-12-20）
+/guides/caregiver-after-a-hard-day/ /guides/caregiver-support/ 301
+/guides/caregiver-when-parents-refuse-help/ /guides/caregiver-support/ 301
+/guides/caregiver-missing-the-way-things-were/ /guides/caregiver-support/ 301
+/guides/caregiver-guilt-after-losing-patience/ /guides/caregiver-support/ 301
+/guides/caregiver-rest-without-guilt/ /guides/caregiver-support/ 301
+/guides/caregiver-family-sharing/ /guides/caregiver-support/ 301
