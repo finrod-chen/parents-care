@@ -18,58 +18,13 @@ export type Guide = { slug: string; category: keyof typeof GUIDE_CATEGORIES; tit
 
 export const GUIDES: Guide[] = [
   {
-    slug: 'caregiver-after-a-hard-day',
+    slug: 'caregiver-support',
     category: 'support',
-    title: '忙完照顧的事，怎麼讓今天慢慢收尾？',
-    description: '明天的事情還很多，今晚先記下一件明早要處理的事，替照顧日常留一個可以停下來的時刻。',
-    published: '2026-12-09',
-    modified: '2026-12-09',
-    illust: 'grandma-crossword',
-  },
-  {
-    slug: 'caregiver-when-parents-refuse-help',
-    category: 'support',
-    title: '爸媽說「我自己來」，怎麼把關心說出口？',
-    description: '從爸媽在意的事情聊起，保留他們能做的選擇，先談一項願意接受的協助。',
-    published: '2026-12-09',
-    modified: '2026-12-09',
-    illust: 'grandparents-smile',
-  },
-  {
-    slug: 'caregiver-missing-the-way-things-were',
-    category: 'support',
-    title: '照顧爸媽時，突然好想念以前的日子',
-    description: '當熟悉的習慣和相處方式變了，難過也有地方可以放。從一個仍能一起做的小習慣開始。',
-    published: '2026-12-09',
-    modified: '2026-12-09',
-    illust: 'couple-flower',
-  },
-  {
-    slug: 'caregiver-guilt-after-losing-patience',
-    category: 'support',
-    title: '對爸媽沒耐心之後，怎麼照顧自己的愧疚？',
-    description: '照顧久了難免有說話太急的時候。從一句簡短的道歉開始，梳理當時的需要，找出下次有人接手的辦法。',
-    published: '2026-12-09',
-    modified: '2026-12-09',
+    title: '照顧爸媽好累的時候：給家庭照顧者的喘口氣指南',
+    description: '想休息、爸媽不讓你幫、家人分工不均、說話太急後的愧疚、想念以前的日子，以及一天結束時怎麼收尾。附接手計畫範本與 1966、家庭照顧者關懷專線等求助窗口。',
+    published: '2026-12-20',
+    modified: '2026-12-20',
     illust: 'worried-daughter',
-  },
-  {
-    slug: 'caregiver-rest-without-guilt',
-    category: 'support',
-    title: '照顧爸媽好累，可以先休息一下嗎？',
-    description: '從一段有人接手的空檔開始，替自己留一點可以放下照顧工作的時間。附開口求助的說法與喘息服務入口。',
-    published: '2026-12-09',
-    modified: '2026-12-09',
-    illust: 'grandma-crossword',
-  },
-  {
-    slug: 'caregiver-family-sharing',
-    category: 'support',
-    title: '照顧爸媽都落在我身上，怎麼請家人分工？',
-    description: '把「你們也來幫忙」改成家人接得住的任務，從回診、採買和輪班排起，附可以直接使用的開口範例。',
-    published: '2026-12-09',
-    modified: '2026-12-09',
-    illust: 'family-keirou',
   },
   {
     slug: 'hospital-discharge-long-term-care',
@@ -200,6 +155,19 @@ export const GUIDES: Guide[] = [
 ];
 
 export const CAREGIVER_GUIDES = GUIDES.filter((guide) => guide.category === 'support');
+
+/** 照顧者長文（/guides/caregiver-support/）的段落：溫馨角落頁與推薦區塊用來連到各段 */
+export const CAREGIVER_SECTIONS = [
+  { id: 'rest', title: '照顧爸媽好累，可以先休息一下嗎？', description: '從一段有人接手的空檔開始，替自己留一點可以放下照顧工作的時間。' },
+  { id: 'refuse-help', title: '爸媽說「我自己來」，怎麼把關心說出口？', description: '從爸媽在意的事情聊起，保留他們能做的選擇，先談一項願意接受的協助。' },
+  { id: 'family-sharing', title: '照顧都落在我身上，怎麼請家人分工？', description: '把「你們也來幫忙」改成家人接得住的任務，附可以直接使用的開口範例。' },
+  { id: 'guilt', title: '對爸媽沒耐心之後，怎麼照顧自己的愧疚？', description: '從一句簡短的道歉開始，梳理當時的需要，找出下次有人接手的辦法。' },
+  { id: 'missing', title: '照顧爸媽時，突然好想念以前的日子', description: '當熟悉的相處方式變了，從一個仍能一起做的小習慣開始。' },
+  { id: 'after-a-hard-day', title: '忙完照顧的事，怎麼讓今天慢慢收尾？', description: '今晚先記下一件明早要處理的事，替照顧日常留一個可以停下來的時刻。' },
+  { id: 'handover-plan', title: '範本：一段兩小時的接手計畫', description: '時間、接手的人、要做的事、藥放哪裡、有狀況找誰，一張紙交代清楚。' },
+  { id: 'resources', title: '需要幫手時，可以打給誰', description: '1966 長照專線、家庭照顧者關懷專線、支持據點與喘息服務。' },
+] as const;
+export const CAREGIVER_ARTICLE_PATH = '/guides/caregiver-support/';
 
 export const guideOf = (slug: string) => {
   const g = GUIDES.find((x) => x.slug === slug);

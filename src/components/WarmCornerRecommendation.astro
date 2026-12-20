@@ -1,8 +1,8 @@
 ---
 import HeadingIcon from './HeadingIcon.astro';
-import { CAREGIVER_GUIDES } from '../lib/guides';
+import { CAREGIVER_ARTICLE_PATH, CAREGIVER_SECTIONS } from '../lib/guides';
 
-const articles = CAREGIVER_GUIDES.map(({ slug, title }) => ({ href: `/guides/${slug}/`, title }));
+const articles = CAREGIVER_SECTIONS.map(({ id, title }) => ({ href: `${CAREGIVER_ARTICLE_PATH}#${id}`, title }));
 const first = articles[0];
 ---
 {first && (
