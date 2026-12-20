@@ -6,7 +6,10 @@ import { SITE_NAME, SITE_DOMAIN, CONTACT_EMAIL, EDITOR_NAME } from '../../lib/si
 import { breadcrumbLd, withSite, type Crumb } from '../../lib/seo';
 import { TOPICS } from '../../lib/topics';
 import { COUNTIES } from '../../lib/counties';
+import { all, hasLocalContent } from '../../lib/data';
 
+const countyPages = all();
+const localPages = countyPages.filter(hasLocalContent);
 const path = '/about/';
 const crumbs: Crumb[] = [{ name: '首頁', path: '/' }, { name: '關於我們', path }];
 ---
@@ -30,7 +33,7 @@ const crumbs: Crumb[] = [{ name: '首頁', path: '/' }, { name: '關於我們', 
       {TOPICS.map((t) => <li><a class="text-accent-strong underline underline-offset-2" href={`/${t.slug}/`}>{t.title}</a>：{t.intro}</li>)}
       <li><a class="text-accent-strong underline underline-offset-2" href="/long-term-care/">長照給付與外籍看護費用試算</a>、<a class="text-accent-strong underline underline-offset-2" href="/low-income-elderly-allowance/">中低收入老人生活津貼資格檢核</a>：依全國統一的法規與公告計算。</li>
     </ul>
-    <p class="mt-3">範圍是臺灣 {COUNTIES.length} 個縣市。各縣市頁面的詳細程度不同，已有在地導覽（在地重點、申請流程、應備文件、承辦窗口）的頁面才會開放搜尋引擎收錄，其餘頁面會陸續補上。</p>
+    <p class="mt-3">範圍是臺灣 {COUNTIES.length} 個縣市。目前 {countyPages.length} 個縣市福利頁中，有 {localPages.length} 頁已附上在地導覽（在地重點、申請流程、應備文件、承辦窗口）並開放搜尋引擎收錄；新增的頁面也會先補齊導覽才開放收錄。</p>
   </section>
 
   <section aria-labelledby="how-h" class="mt-10">
@@ -56,7 +59,7 @@ const crumbs: Crumb[] = [{ name: '首頁', path: '/' }, { name: '關於我們', 
 
   <section aria-labelledby="not-h" class="mt-10">
     <h2 id="not-h" class="mb-2 text-xl font-semibold">本站不是什麼</h2>
-    <Callout title="請注意">
+    <Callout>
       <ul class="list-disc space-y-1 pl-5">
         <li>本站不是政府機關，也不代理任何申請。申請一律要向主管機關或承辦單位辦理。</li>
         <li>試算與資格檢核的結果只是初步估算，不具任何法律效力；實際資格與金額以主管機關核定為準。</li>
