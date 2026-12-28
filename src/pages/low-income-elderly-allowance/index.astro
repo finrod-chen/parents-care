@@ -8,14 +8,16 @@ import Callout from '../../components/Callout.astro';
 import AllowanceChecker from '../../islands/AllowanceChecker';
 import { national } from '../../lib/national';
 import { COUNTIES } from '../../lib/counties';
+import { rocYear } from '../../lib/year';
 import { breadcrumbLd, faqLd, webAppLd, withSite, type Crumb } from '../../lib/seo';
 
 const d = national().allowance;
 const path = '/low-income-elderly-allowance/';
 const crumbs: Crumb[] = [{ name: '首頁', path: '/' }, { name: '中低收入老人生活津貼資格檢核', path }];
+const roc = rocYear(d.year);
 const t = (n: number) => `${n.toLocaleString('en-US')} 元`;
 const answer = `中低收入老人生活津貼每月 ${t(d.amounts.tier1_twd)}（家庭每人每月平均收入未達最低生活費 ${d.income.tier1_below_multiple} 倍）或 ${t(d.amounts.tier2_twd)}（${d.income.tier1_below_multiple} 倍以上、不超過 ${d.income.max_multiple_of_min_living} 倍）；須年滿 ${d.age_min} 歲，且收入、存款與不動產符合標準。`;
-const title = withSite(`中低收入老人生活津貼金額與申請資格｜每月 ${d.amounts.tier1_twd.toLocaleString('en-US')} 或 ${t(d.amounts.tier2_twd)}`);
+const title = withSite(`中低收入老人生活津貼 ${roc} 年金額與申請資格｜每月 ${d.amounts.tier1_twd.toLocaleString('en-US')} 或 ${t(d.amounts.tier2_twd)}`);
 const [effYear, effMonth] = d.amounts.effective_from.split('-').map(Number);
 const since = `${effYear} 年 ${effMonth} 月`;
 const description = `中低收入老人生活津貼每月 ${t(d.amounts.tier1_twd)}或 ${t(d.amounts.tier2_twd)}，自 ${since}起適用。輸入縣市、收入與存款，初步檢核 ${d.age_min} 歲以上爸媽能不能領。資料最後查證：${d.verified_at}。`;
@@ -59,16 +61,16 @@ const counties = COUNTIES.map((c) => ({ slug: c.slug, name: c.name }));
   </section>
 
   <section aria-labelledby="mlc-h" class="mt-10">
-    <h2 id="mlc-h" class="mb-3 text-xl font-semibold">115 年各地區最低生活費</h2>
+    <h2 id="mlc-h" class="mb-3 text-xl font-semibold">{roc} 年各地區最低生活費</h2>
     <div class="overflow-hidden rounded-xl border border-line bg-surface"><div class="overflow-x-auto overscroll-x-contain">
       <table class="tabular w-full min-w-[24rem] border-collapse text-left text-sm">
-        <caption class="sr-only">115 年最低生活費</caption>
+        <caption class="sr-only">{roc} 年最低生活費</caption>
         <thead><tr class="border-b border-line bg-surface-muted text-text-secondary"><th scope="col" class="px-4 py-3 font-medium">地區</th><th scope="col" class="px-4 py-3 font-medium">最低生活費</th><th scope="col" class="px-4 py-3 font-medium">1.5 倍</th><th scope="col" class="px-4 py-3 font-medium">2.5 倍</th></tr></thead>
         <tbody>
           {d.min_living_cost.map((m) => (
             <tr class="border-t border-line-subtle first:border-t-0">
               <th scope="row" class="whitespace-nowrap px-4 py-3 text-left font-medium">{m.area}{m.area === '臺灣省' ? <span class="block text-xs font-normal text-text-muted">其餘縣市</span> : m.area === '福建省' ? <span class="block text-xs font-normal text-text-muted">金門、連江</span> : null}</th>
-              <td class="whitespace-nowrap px-4 py-3">{t(m.twd)}</td><td class="whitespace-nowrap px-4 py-3">{t(m.tier1_cut_twd ?? m.twd * d.income.tier1_below_multiple)}{m.tier1_cut_twd ? '（市府公告）' : ''}</td><td class="whitespace-nowrap px-4 py-3">{t(m.twd * d.income.max_multiple_of_min_living)}</td>
+              <td class="whitespace-nowrap px-4 py-3">{t(m.twd)}</td><td class="whitespace-nowrap px-4 py-3">{m.tier1_cut_pending ? '待市府公告' : t(m.tier1_cut_twd ?? m.twd * d.income.tier1_below_multiple)}{m.tier1_cut_twd ? '（市府公告）' : ''}</td><td class="whitespace-nowrap px-4 py-3">{t(m.twd * d.income.max_multiple_of_min_living)}</td>
             </tr>
           ))}
         </tbody>

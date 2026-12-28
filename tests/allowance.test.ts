@@ -5,7 +5,7 @@ import { COUNTIES } from '../src/lib/counties';
 
 const { allowance: d } = loadNational();
 const base: CheckInput = {
-  county: 'taipei', age: 70, residesAtRegistered: true, overseasOk: true, notInCare: true, notInPrison: true,
+  county: 'new-taipei', age: 70, residesAtRegistered: true, overseasOk: true, notInCare: true, notInPrison: true,
   listedLowIncome: false, household: 1, totalIncome: 20000, deposits: 100000, realEstate: 'ok',
 };
 
@@ -13,9 +13,9 @@ describe('資料', () => {
   it('22 縣市都有最低生活費', () => {
     for (const c of COUNTIES) expect(() => checkAllowance(d, { ...base, county: c.slug })).not.toThrow();
   });
-  it('各區 115 年最低生活費（衛福部一覽表）', () => {
+  it('各區 116 年最低生活費（衛福部一覽表）', () => {
     const m = Object.fromEntries(d.min_living_cost.map((x) => [x.area, x.twd]));
-    expect(m).toMatchObject({ 臺北市: 20744, 新北市: 17750, 桃園市: 17186, 臺中市: 16431, 臺南市: 15515, 高雄市: 16970, 臺灣省: 15515, 福建省: 15173 });
+    expect(m).toMatchObject({ 臺北市: 21399, 新北市: 18500, 桃園市: 18045, 臺中市: 17252, 臺南市: 16298, 高雄市: 17890, 臺灣省: 16298, 福建省: 15510 });
   });
   it('金額自 2026-07-01 起為 10,286／5,142；加發生活補助是扣除，頁面文字不再出現舊金額', () => {
     expect(d.amounts).toMatchObject({ tier1_twd: 10286, tier2_twd: 5142, effective_from: '2026-07-01' });
@@ -26,26 +26,26 @@ describe('資料', () => {
 });
 
 describe('checkAllowance', () => {
-  it('台北單身、每月 20,000 元：低於 1.5 倍最低生活費 → 第一級 10,286', () => {
+  it('新北單身、每月 20,000 元：低於 1.5 倍最低生活費 → 第一級 10,286', () => {
     const r = checkAllowance(d, base);
     expect(r.verdict).toBe('likely');
     expect(r.tier).toBe(1);
     expect(r.amount).toBe(10286);
   });
-  it('台北單身、每月 35,000 元：介於 1.5 倍與上限之間 → 第二級 5,142', () => {
+  it('新北單身、每月 35,000 元：介於 1.5 倍與上限之間 → 第二級 5,142', () => {
     const r = checkAllowance(d, { ...base, totalIncome: 35000 });
     expect(r.tier).toBe(2);
     expect(r.amount).toBe(5142);
   });
-  it('台北上限是消費支出 1.5 倍 39,960（低於 2.5 倍 51,860）', () => {
+  it('新北上限是消費支出 1.5 倍 39,960（低於 2.5 倍 46,250）', () => {
     const r = checkAllowance(d, base);
     expect(r.effectiveCap).toBe(39960);
     expect(checkAllowance(d, { ...base, totalIncome: 39960 }).verdict).toBe('likely');
     expect(checkAllowance(d, { ...base, totalIncome: 39961 }).verdict).toBe('unlikely');
   });
-  it('臺灣省上限是 2.5 倍最低生活費 38,787.5（低於 39,960）', () => {
-    const r = checkAllowance(d, { ...base, county: 'miaoli' });
-    expect(r.effectiveCap).toBe(38787.5);
+  it('福建省上限是 2.5 倍最低生活費 38,775（低於 39,960）', () => {
+    const r = checkAllowance(d, { ...base, county: 'kinmen' });
+    expect(r.effectiveCap).toBe(38775);
   });
   it('多人家庭按人頭平均', () => {
     expect(checkAllowance(d, { ...base, household: 2, totalIncome: 79920 }).verdict).toBe('likely');
@@ -70,13 +70,26 @@ describe('checkAllowance', () => {
   });
 });
 
-describe('臺北市第一級分界採市府公告 29,635（含）', () => {
-  it('29,635 以下 → 第一級；超過 → 第二級', () => {
-    expect(checkAllowance(d, { ...base, totalIncome: 29635 }).tier).toBe(1);
-    expect(checkAllowance(d, { ...base, totalIncome: 29636 }).tier).toBe(2);
+describe('臺北市 116 年第一級分界尚未公告', () => {
+  it('收入符合時不判斷級別與金額，只標示待公告', () => {
+    const r = checkAllowance(d, { ...base, county: 'taipei' });
+    expect(r.verdict).toBe('likely');
+    expect(r.tierPending).toBe(true);
+    expect(r.tier).toBeNull();
+    expect(r.amount).toBeNull();
+  });
+  it('列冊低收／中低收入戶仍直接適用第一級', () => {
+    const r = checkAllowance(d, { ...base, county: 'taipei', listedLowIncome: true });
+    expect(r.amount).toBe(10286);
+    expect(r.tierPending).toBe(false);
+  });
+  it('超過收入上限仍是不符合，不標示待公告', () => {
+    const r = checkAllowance(d, { ...base, county: 'taipei', totalIncome: 39961 });
+    expect(r.verdict).toBe('unlikely');
+    expect(r.tierPending).toBe(false);
   });
   it('其他縣市仍用法定公式（未達 1.5 倍）', () => {
-    const cut = 17750 * 1.5;
+    const cut = 18500 * 1.5;
     expect(checkAllowance(d, { ...base, county: 'new-taipei', totalIncome: cut - 1 }).tier).toBe(1);
     expect(checkAllowance(d, { ...base, county: 'new-taipei', totalIncome: cut }).tier).toBe(2);
   });
