@@ -19,7 +19,8 @@ const { county } = Astro.props as Props;
 const name = countyName(county);
 const path = `/county/${county}/`;
 const entries = byCounty(county).flatMap((e) => (e.status === 'verified' ? [e] : []));
-const year = Math.max(...entries.map((e) => e.year));
+// 標題年份取各主題資料中最舊的一年：只有其中一項更新到新年度時，不讓整頁看起來都是新年度
+const year = Math.min(...entries.map((e) => e.year));
 const dates = entries.map((e) => e.verified_at).sort();
 const latest = dates[dates.length - 1]!;
 

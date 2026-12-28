@@ -3,12 +3,13 @@ import GuidePage from '../../../components/GuidePage.astro';
 import Callout from '../../../components/Callout.astro';
 import { national } from '../../../lib/national';
 import { twd } from '../../../lib/ltc';
+import { rocYear } from '../../../lib/year';
 
 const d = national().allowance;
 const capConsumption = d.income.consumption_per_capita_monthly_twd * d.income.consumption_multiple;
 const areas = d.min_living_cost.map((m) => {
   const cap25 = m.twd * d.income.max_multiple_of_min_living;
-  return { area: m.area, min: m.twd, tier1: m.tier1_cut_twd ?? m.twd * d.income.tier1_below_multiple, cap: Math.min(cap25, capConsumption), taipei: !!m.tier1_cut_twd };
+  return { area: m.area, min: m.twd, tier1: m.tier1_cut_twd ?? m.twd * d.income.tier1_below_multiple, cap: Math.min(cap25, capConsumption), pending: !!m.tier1_cut_pending };
 });
 const n = (x: number) => x.toLocaleString('en-US');
 const sources = d.sources.slice(0, 4);
@@ -35,15 +36,15 @@ const faq = d.faq.slice(0, 4);
   <h2>步驟二：家庭每人每月平均收入</h2>
   <p>把家庭應計算人口的每月總收入除以人數，要同時不超過兩個上限：當年最低生活費的 {d.income.max_multiple_of_min_living} 倍，以及臺灣地區平均每人每月消費支出的 {d.income.consumption_multiple} 倍（{d.income.consumption_year}數字為 {twd(d.income.consumption_per_capita_monthly_twd)}，乘以 {d.income.consumption_multiple} 為 {twd(capConsumption)}）。實際上取兩者較低的那個：</p>
   <table>
-    <thead><tr><th>地區</th><th>115 年最低生活費</th><th>領第一級（{twd(d.amounts.tier1_twd)}）的收入界線</th><th>可申請的收入上限</th></tr></thead>
+    <thead><tr><th>地區</th><th>{rocYear(d.year)} 年最低生活費</th><th>領第一級（{twd(d.amounts.tier1_twd)}）的收入界線</th><th>可申請的收入上限</th></tr></thead>
     <tbody>
-      {areas.map((a) => <tr><td>{a.area}</td><td>{twd(a.min)}</td><td>未達 {twd(a.tier1)}{a.taipei ? '（含，市府公告值）' : ''}</td><td>{twd(a.cap)}</td></tr>)}
+      {areas.map((a) => <tr><td>{a.area}</td><td>{twd(a.min)}</td><td>{a.pending ? '待市府公告' : `未達 ${twd(a.tier1)}`}</td><td>{twd(a.cap)}</td></tr>)}
     </tbody>
   </table>
   <p>表中為「每人每月平均」。家庭應計算人口與各項收入怎麼算，依社會救助法規定，由公所認定，不是單看爸媽自己的收入。</p>
   <Callout title="臺北市的特別說明">
     <ul>
-      <li>臺北市社會局公告的第一級界線是 {twd(areas.find((a) => a.taipei)!.tier1)}（含），與最低生活費乘以 1.5 倍算出來的數字不同，官方沒有解釋差異，本站採市府公告值。</li>
+      <li>臺北市的第一級界線由社會局另外公告，過去和最低生活費乘以 1.5 倍算出來的數字不同。{rocYear(d.year)} 年的界線還沒公告，請先向戶籍地公所確認。</li>
     </ul>
   </Callout>
 

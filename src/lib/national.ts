@@ -75,6 +75,8 @@ export const AllowanceSchema = z
             /** 地方政府公告的第一級分界（與 最低生活費×1.5 不同時使用）；inclusive = 公告寫「以下」 */
             tier1_cut_twd: Money.optional(),
             tier1_cut_inclusive: z.boolean().optional(),
+            /** 該地方政府本年度的第一級分界尚未公告：試算不判斷級別，表格顯示「待公告」 */
+            tier1_cut_pending: z.boolean().optional(),
           })
           .strict(),
       )

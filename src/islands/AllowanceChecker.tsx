@@ -83,6 +83,7 @@ export default function AllowanceChecker({ data, counties }: { data: AllowanceDa
             <>
               <p class="text-lg font-medium text-accent-strong">初步看起來可能符合{r.amount ? `，每月約 ${r.amount.toLocaleString('en-US')} 元` : ''}</p>
               {r.tier && <p class="mt-1 text-sm text-text-secondary">{r.tier === 1 ? `家庭每人每月平均收入未達${r.area}最低生活費 1.5 倍，適用第一級金額。` : `家庭每人每月平均收入在${r.area}最低生活費 1.5 倍以上，適用第二級金額。`}{data.amounts.bonus_note}</p>}
+              {r.tierPending && <p class="mt-1 text-sm text-text-secondary">{r.area}本年度的第一級收入界線還沒公告，每月會是 {data.amounts.tier1_twd.toLocaleString('en-US')} 元或 {data.amounts.tier2_twd.toLocaleString('en-US')} 元，請向戶籍地公所確認。{data.amounts.bonus_note}</p>}
               {r.items.some((x) => x.id === 'realestate' && x.status === 'unknown') && <p class="mt-1 text-sm text-text-secondary">還需向公所確認土地與房屋價值是否超過標準。</p>}
             </>
           )}
