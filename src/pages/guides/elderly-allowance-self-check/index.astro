@@ -35,7 +35,7 @@ const faq = d.faq.slice(0, 4);
   <h2>步驟二：家庭每人每月平均收入</h2>
   <p>把家庭應計算人口的每月總收入除以人數，要同時不超過兩個上限：當年最低生活費的 {d.income.max_multiple_of_min_living} 倍，以及臺灣地區平均每人每月消費支出的 {d.income.consumption_multiple} 倍（{d.income.consumption_year}數字為 {twd(d.income.consumption_per_capita_monthly_twd)}，乘以 {d.income.consumption_multiple} 為 {twd(capConsumption)}）。實際上取兩者較低的那個：</p>
   <table>
-    <thead><tr><th>地區</th><th>115 年最低生活費</th><th>領第一級（8,329 元）的收入界線</th><th>可申請的收入上限</th></tr></thead>
+    <thead><tr><th>地區</th><th>115 年最低生活費</th><th>領第一級（{twd(d.amounts.tier1_twd)}）的收入界線</th><th>可申請的收入上限</th></tr></thead>
     <tbody>
       {areas.map((a) => <tr><td>{a.area}</td><td>{twd(a.min)}</td><td>未達 {twd(a.tier1)}{a.taipei ? '（含，市府公告值）' : ''}</td><td>{twd(a.cap)}</td></tr>)}
     </tbody>
@@ -60,8 +60,8 @@ const faq = d.faq.slice(0, 4);
   <h2>金額與申請</h2>
   <ul>
     <li>現行每月 {twd(d.amounts.tier1_twd)}（每人每月平均收入未達最低生活費 1.5 倍）或 {twd(d.amounts.tier2_twd)}（1.5 倍以上、未超過 2.5 倍）。</li>
-    <li>{d.amounts.bonus_period.replace('至', '到')} 每月另加發 {twd(d.amounts.bonus_twd)}。</li>
-    <li>衛福部規劃調增為 {twd(d.amounts.planned_tier2_twd)}到 {twd(d.amounts.planned_tier1_twd)}，原預定 2026 年 7 月配合修法實施；本站查證時（{d.verified_at}）尚未找到修法完成並生效的公告，所以不把調增後的金額當成已實施，申請前請向公所確認最新金額。</li>
+    <li>這個金額自 2026 年 7 月 1 日起適用。{d.amounts.backpay_note}</li>
+    <li>{d.amounts.bonus_note}</li>
     <li>向戶籍所在地的鄉（鎮、市、區）公所提出申請書並附證明文件；公所在文件備齊後一個月內完成調查及初審，津貼從備齊文件的當月起算。</li>
   </ul>
 

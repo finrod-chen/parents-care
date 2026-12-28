@@ -17,20 +17,25 @@ describe('資料', () => {
     const m = Object.fromEntries(d.min_living_cost.map((x) => [x.area, x.twd]));
     expect(m).toMatchObject({ 臺北市: 20744, 新北市: 17750, 桃園市: 17186, 臺中市: 16431, 臺南市: 15515, 高雄市: 16970, 臺灣省: 15515, 福建省: 15173 });
   });
+  it('金額自 2026-07-01 起為 10,286／5,142；加發生活補助是扣除，頁面文字不再出現舊金額', () => {
+    expect(d.amounts).toMatchObject({ tier1_twd: 10286, tier2_twd: 5142, effective_from: '2026-07-01' });
+    expect(d.amounts.bonus_note).toContain('扣除');
+    expect(JSON.stringify([d.faq, d.public_notes])).not.toMatch(/8,329|4,164|8,829|4,664/);
+  });
   it('消費支出 26,640（113 年）', () => expect(d.income.consumption_per_capita_monthly_twd).toBe(26640));
 });
 
 describe('checkAllowance', () => {
-  it('台北單身、每月 20,000 元：低於 1.5 倍最低生活費 → 第一級 8,329', () => {
+  it('台北單身、每月 20,000 元：低於 1.5 倍最低生活費 → 第一級 10,286', () => {
     const r = checkAllowance(d, base);
     expect(r.verdict).toBe('likely');
     expect(r.tier).toBe(1);
-    expect(r.amount).toBe(8329);
+    expect(r.amount).toBe(10286);
   });
-  it('台北單身、每月 35,000 元：介於 1.5 倍與上限之間 → 第二級 4,164', () => {
+  it('台北單身、每月 35,000 元：介於 1.5 倍與上限之間 → 第二級 5,142', () => {
     const r = checkAllowance(d, { ...base, totalIncome: 35000 });
     expect(r.tier).toBe(2);
-    expect(r.amount).toBe(4164);
+    expect(r.amount).toBe(5142);
   });
   it('台北上限是消費支出 1.5 倍 39,960（低於 2.5 倍 51,860）', () => {
     const r = checkAllowance(d, base);
@@ -55,7 +60,7 @@ describe('checkAllowance', () => {
   it('列冊低收／中低收入戶免審查收入與財產', () => {
     const r = checkAllowance(d, { ...base, listedLowIncome: true, totalIncome: 999999, deposits: 99999999, realEstate: 'over' });
     expect(r.verdict).toBe('likely');
-    expect(r.amount).toBe(8329);
+    expect(r.amount).toBe(10286);
   });
   it('缺資料不下結論；不動產未確認不阻擋但會標示', () => {
     expect(checkAllowance(d, { ...base, totalIncome: null }).verdict).toBe('incomplete');
