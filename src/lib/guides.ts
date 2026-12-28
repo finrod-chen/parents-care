@@ -122,7 +122,7 @@ export const GUIDES: Guide[] = [
     title: '中低收入老人生活津貼：資格自我檢查五步驟',
     description: '年齡、居住、收入、存款、不動產與不可同領的津貼，逐項檢查爸媽符不符合，以及金額分兩級的算法。',
     published: '2026-12-04',
-    modified: '2026-12-04',
+    modified: '2026-12-28',
     illust: 'grandparents-smile',
   },
   {

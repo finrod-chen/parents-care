@@ -57,11 +57,12 @@ export const AllowanceSchema = z
       .object({
         tier1_twd: Money,
         tier2_twd: Money,
-        bonus_twd: Money,
-        bonus_period: z.string(),
-        planned_tier1_twd: Money,
-        planned_tier2_twd: Money,
-        planned_status: z.string(),
+        /** 現行金額的施行日（辦法第 14 條） */
+        effective_from: isoDate,
+        /** 補發差額怎麼領 */
+        backpay_note: z.string(),
+        /** 加發生活補助與本津貼的關係（扣除，不相加） */
+        bonus_note: z.string(),
       })
       .strict(),
     min_living_cost: z
